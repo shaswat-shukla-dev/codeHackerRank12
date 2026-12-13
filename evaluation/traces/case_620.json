@@ -1,0 +1,121 @@
+{
+ "case_id": "case_620",
+ "as_of": "2026-09-16",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "sources": [
+    "campaign_14",
+    "case_620"
+   ],
+   "note": "draftkings.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_620"
+   },
+   "sources": [
+    "scope_1068",
+    "scope_1069"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_620",
+    "as_of": "2026-09-16"
+   },
+   "sources": [
+    "ad-limit_473",
+    "ad-limit_474"
+   ],
+   "note": "2 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_620",
+    "as_of": "2026-09-16",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary_metric": "install_eligibility_rejection_rate"
+   },
+   "sources": [
+    "delivery_1942",
+    "delivery_1943",
+    "delivery_1944",
+    "outcome-report_4082",
+    "outcome-report_4084",
+    "outcome-report_4086",
+    "secondary-report_2011",
+    "secondary-report_2012",
+    "secondary-report_2013"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-09-16"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "sources": [
+    "ad_64"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1068"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1069"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 35,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_473",
+   "ad-limit_474"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_63|scope_1068": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

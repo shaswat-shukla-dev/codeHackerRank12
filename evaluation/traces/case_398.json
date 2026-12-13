@@ -1,0 +1,113 @@
+{
+ "case_id": "case_398",
+ "as_of": "2026-10-07",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "sources": [
+    "campaign_29",
+    "case_398"
+   ],
+   "note": "cursor.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_398"
+   },
+   "sources": [
+    "scope_900",
+    "scope_901"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_398",
+    "as_of": "2026-10-07"
+   },
+   "sources": [
+    "ad-limit_320",
+    "ad-limit_321",
+    "ad-limit_322",
+    "ad-limit_323"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_398",
+    "as_of": "2026-10-07",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "sources": [
+    "delivery_1696",
+    "delivery_1697",
+    "outcome-report_3565",
+    "outcome-report_3567",
+    "secondary-report_1765",
+    "secondary-report_1766"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-10-07"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "sources": [
+    "ad_135"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_900"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_321",
+   "ad-limit_323"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_136|scope_901": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

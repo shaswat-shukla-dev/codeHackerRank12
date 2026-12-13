@@ -1,0 +1,192 @@
+{
+ "case_id": "case_394",
+ "as_of": "2026-06-05",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "sources": [
+    "campaign_03",
+    "case_394"
+   ],
+   "note": "starbucks.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_394"
+   },
+   "sources": [
+    "scope_895",
+    "scope_896",
+    "scope_897"
+   ],
+   "note": "3 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_394",
+    "as_of": "2026-06-05"
+   },
+   "sources": [
+    "ad-limit_773",
+    "ad-limit_774",
+    "ad-limit_775",
+    "ad-limit_776",
+    "ad-limit_777",
+    "ad-limit_778"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_394",
+    "as_of": "2026-06-05",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_1687",
+    "delivery_1688",
+    "delivery_1689",
+    "delivery_1690",
+    "delivery_1691",
+    "delivery_1692",
+    "outcome-report_3546",
+    "outcome-report_3548",
+    "outcome-report_3554",
+    "outcome-report_3556",
+    "outcome-report_5220",
+    "outcome-report_5221",
+    "secondary-report_1756",
+    "secondary-report_1757",
+    "secondary-report_1758",
+    "secondary-report_1759",
+    "secondary-report_1760",
+    "secondary-report_1761"
+   ],
+   "note": "6 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 6,
+    "as_of": "2026-06-05"
+   },
+   "sources": [
+    "ab-test_394"
+   ],
+   "note": "1 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_394",
+    "as_of": "2026-06-05",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_1687",
+    "delivery_1688",
+    "delivery_1689",
+    "delivery_1690",
+    "delivery_1691",
+    "delivery_1692",
+    "outcome-report_3546",
+    "outcome-report_3548",
+    "outcome-report_3554",
+    "outcome-report_3556",
+    "outcome-report_5220",
+    "outcome-report_5221",
+    "secondary-report_1756",
+    "secondary-report_1757",
+    "secondary-report_1758",
+    "secondary-report_1759",
+    "secondary-report_1760",
+    "secondary-report_1761"
+   ],
+   "note": "6 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 7,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "sources": [
+    "ad_193",
+    "video-segment_513",
+    "video-segment_514",
+    "video-segment_515"
+   ],
+   "note": "video; media read=True; 3 segment rows"
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_394",
+    "as_of": "2026-06-05"
+   },
+   "sources": [
+    "ad-limit_773",
+    "ad-limit_774",
+    "ad-limit_775",
+    "ad-limit_776",
+    "ad-limit_777",
+    "ad-limit_778"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 9,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_394",
+    "as_of": "2026-06-05"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_777",
+   "ad-limit_778"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_192|scope_896": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

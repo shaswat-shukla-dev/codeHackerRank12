@@ -1,0 +1,144 @@
+{
+ "case_id": "case_160",
+ "as_of": "2026-12-13",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "sources": [
+    "campaign_04",
+    "case_160"
+   ],
+   "note": "cadbury.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_160"
+   },
+   "sources": [
+    "scope_1144",
+    "scope_1145"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_160",
+    "as_of": "2026-12-13"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_160",
+    "as_of": "2026-12-13",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "sources": [
+    "delivery_2047",
+    "delivery_2048",
+    "delivery_2049",
+    "outcome-report_4301",
+    "outcome-report_4303",
+    "outcome-report_4305",
+    "secondary-report_2104",
+    "secondary-report_2105",
+    "secondary-report_2106"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-12-13"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "sources": [
+    "ad_21"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_peer_context",
+   "args": {
+    "campaign_id": "campaign_04",
+    "reference": "delivery_2050"
+   },
+   "sources": [
+    "ad_20",
+    "delivery_2050"
+   ],
+   "note": "1 peer ads, 1 reference extract"
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_160",
+    "as_of": "2026-12-13"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 9,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_160",
+    "as_of": "2026-12-13"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "wants_peer": true,
+   "reference_delivery": "delivery_2050"
+  },
+  "not_funded": {
+   "ad_23|scope_1144": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

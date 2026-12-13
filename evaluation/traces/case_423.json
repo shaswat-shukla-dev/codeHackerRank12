@@ -1,0 +1,100 @@
+{
+ "case_id": "case_423",
+ "as_of": "2026-09-16",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "sources": [
+    "campaign_14",
+    "case_423"
+   ],
+   "note": "draftkings.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_423"
+   },
+   "sources": [
+    "scope_908",
+    "scope_909"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_423",
+    "as_of": "2026-09-16"
+   },
+   "sources": [
+    "ad-limit_334",
+    "ad-limit_335",
+    "ad-limit_336",
+    "ad-limit_337"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_423",
+    "as_of": "2026-09-16",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary_metric": "install_eligibility_rejection_rate"
+   },
+   "sources": [
+    "delivery_1705",
+    "delivery_1706",
+    "outcome-report_3584",
+    "outcome-report_3586",
+    "secondary-report_1774",
+    "secondary-report_1775"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-09-16"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated": 70,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_335",
+   "ad-limit_337"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_63|scope_908": [
+    "ad limit is $0 (Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.)"
+   ]
+  }
+ }
+}

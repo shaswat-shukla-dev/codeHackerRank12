@@ -1,0 +1,95 @@
+{
+ "case_id": "case_155",
+ "as_of": "2026-06-19",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "sources": [
+    "campaign_26",
+    "case_155"
+   ],
+   "note": "bose.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_155"
+   },
+   "sources": [
+    "scope_398",
+    "scope_399"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_155",
+    "as_of": "2026-06-19"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_155",
+    "as_of": "2026-06-19",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "sources": [
+    "delivery_920",
+    "delivery_921",
+    "delivery_922",
+    "outcome-report_1872",
+    "outcome-report_1874",
+    "outcome-report_1877",
+    "secondary-report_989",
+    "secondary-report_990",
+    "secondary-report_991"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-06-19"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_124|scope_398": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

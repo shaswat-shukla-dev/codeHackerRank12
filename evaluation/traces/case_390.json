@@ -1,0 +1,98 @@
+{
+ "case_id": "case_390",
+ "as_of": "2026-07-14",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "sources": [
+    "campaign_25",
+    "case_390"
+   ],
+   "note": "jbl.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_390"
+   },
+   "sources": [
+    "scope_529"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_390",
+    "as_of": "2026-07-14"
+   },
+   "sources": [
+    "ad-limit_107"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_390",
+    "as_of": "2026-07-14",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "sources": [
+    "delivery_1119",
+    "delivery_1120",
+    "outcome-report_2332",
+    "outcome-report_2333",
+    "secondary-report_1188",
+    "secondary-report_1189"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-07-14"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated": 75,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_107"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 9
+  },
+  "not_funded": {
+   "ad_117|scope_529": [
+    "primary result pending",
+    "only None confirmed outcomes (minimum 9)"
+   ]
+  }
+ }
+}

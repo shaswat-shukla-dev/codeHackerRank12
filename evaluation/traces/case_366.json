@@ -1,0 +1,118 @@
+{
+ "case_id": "case_366",
+ "as_of": "2026-03-11",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "sources": [
+    "campaign_06",
+    "case_366"
+   ],
+   "note": "att.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_366"
+   },
+   "sources": [
+    "scope_517",
+    "scope_518"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_366",
+    "as_of": "2026-03-11"
+   },
+   "sources": [
+    "ad-limit_106"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_366",
+    "as_of": "2026-03-11",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "sources": [
+    "delivery_1101",
+    "delivery_1102",
+    "delivery_1103",
+    "outcome-report_2290",
+    "outcome-report_2291",
+    "outcome-report_2294",
+    "secondary-report_1170",
+    "secondary-report_1171",
+    "secondary-report_1172"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-03-11"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "sources": [
+    "ad_29"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated": 73,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_106"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "conditional_test_ad": "ad_28",
+   "stated_window": [
+    7,
+    "days"
+   ]
+  },
+  "not_funded": {
+   "ad_28|scope_517": [
+    "primary result pending"
+   ]
+  }
+ }
+}

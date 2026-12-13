@@ -1,0 +1,113 @@
+{
+ "case_id": "case_400",
+ "as_of": "2026-08-20",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "sources": [
+    "campaign_10",
+    "case_400"
+   ],
+   "note": "nvidia.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_400"
+   },
+   "sources": [
+    "scope_902",
+    "scope_903"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_400",
+    "as_of": "2026-08-20"
+   },
+   "sources": [
+    "ad-limit_324",
+    "ad-limit_325",
+    "ad-limit_326",
+    "ad-limit_327"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_400",
+    "as_of": "2026-08-20",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "sources": [
+    "delivery_1698",
+    "delivery_1699",
+    "outcome-report_3569",
+    "outcome-report_3571",
+    "secondary-report_1767",
+    "secondary-report_1768"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-08-20"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "sources": [
+    "ad_46"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_902"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_325",
+   "ad-limit_327"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_47|scope_903": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

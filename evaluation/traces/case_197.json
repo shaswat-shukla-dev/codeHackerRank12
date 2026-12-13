@@ -1,0 +1,118 @@
+{
+ "case_id": "case_197",
+ "as_of": "2026-04-24",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "sources": [
+    "campaign_17",
+    "case_197"
+   ],
+   "note": "renault.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_197"
+   },
+   "sources": [
+    "scope_417",
+    "scope_418"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_197",
+    "as_of": "2026-04-24"
+   },
+   "sources": [
+    "ad-limit_725",
+    "ad-limit_726",
+    "ad-limit_727"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_197",
+    "as_of": "2026-04-24",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "sources": [
+    "delivery_949",
+    "delivery_950",
+    "delivery_951",
+    "outcome-report_1938",
+    "outcome-report_1940",
+    "outcome-report_1943",
+    "secondary-report_1018",
+    "secondary-report_1019",
+    "secondary-report_1020"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-04-24"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_417"
+    },
+    "allocation_usd": 142
+   }
+  ],
+  "unallocated": 13,
+  "blocked_reason": null,
+  "block_choice": {
+   "ad_id": "ad_76",
+   "scope_id": "scope_417",
+   "price": 142.0,
+   "projected": 32,
+   "net": null,
+   "alternatives": [
+    [
+     "ad_75",
+     "scope_417",
+     20,
+     null
+    ]
+   ]
+  },
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_725",
+   "ad-limit_727"
+  ],
+  "model_notes": [],
+  "directives": {
+   "block_mode": true
+  },
+  "not_funded": {
+   "ad_75|scope_417": [
+    "a better signed block was booked (at most one block)"
+   ]
+  }
+ }
+}

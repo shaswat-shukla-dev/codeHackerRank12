@@ -1,0 +1,96 @@
+{
+ "case_id": "case_329",
+ "as_of": "2026-05-21",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "sources": [
+    "campaign_16",
+    "case_329"
+   ],
+   "note": "amul.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_329"
+   },
+   "sources": [
+    "scope_493",
+    "scope_494",
+    "scope_495"
+   ],
+   "note": "3 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_329",
+    "as_of": "2026-05-21"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_329",
+    "as_of": "2026-05-21",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary_metric": "invalid_campaign_code_rate"
+   },
+   "sources": [
+    "delivery_1066",
+    "delivery_1067",
+    "delivery_1068",
+    "outcome-report_2209",
+    "outcome-report_2211",
+    "outcome-report_2214",
+    "secondary-report_1135",
+    "secondary-report_1136",
+    "secondary-report_1137"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-05-21"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_71|scope_494": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

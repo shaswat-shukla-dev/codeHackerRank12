@@ -1,0 +1,114 @@
+{
+ "case_id": "case_83",
+ "as_of": "2026-04-22",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "sources": [
+    "campaign_17",
+    "case_83"
+   ],
+   "note": "renault.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_83"
+   },
+   "sources": [
+    "scope_356",
+    "scope_357"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_83",
+    "as_of": "2026-04-22"
+   },
+   "sources": [
+    "ad-limit_76"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_83",
+    "as_of": "2026-04-22",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "sources": [
+    "delivery_855",
+    "delivery_856",
+    "delivery_857",
+    "outcome-report_1723",
+    "outcome-report_1724",
+    "outcome-report_1727",
+    "secondary-report_924",
+    "secondary-report_925",
+    "secondary-report_926"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-04-22"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "sources": [
+    "ad_76"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_76"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "conditional_test_ad": "ad_75"
+  },
+  "not_funded": {
+   "ad_75|scope_356": [
+    "primary result pending"
+   ]
+  }
+ }
+}

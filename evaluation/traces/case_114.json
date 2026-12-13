@@ -1,0 +1,97 @@
+{
+ "case_id": "case_114",
+ "as_of": "2026-07-01",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "sources": [
+    "campaign_18",
+    "case_114"
+   ],
+   "note": "amazon.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_114"
+   },
+   "sources": [
+    "scope_372"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_114",
+    "as_of": "2026-07-01"
+   },
+   "sources": [
+    "ad-limit_80"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_114",
+    "as_of": "2026-07-01",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "sources": [
+    "delivery_880",
+    "delivery_881",
+    "outcome-report_1781",
+    "outcome-report_1783",
+    "secondary-report_949",
+    "secondary-report_950"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-07-01"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_80"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 10
+  },
+  "not_funded": {
+   "ad_82|scope_372": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

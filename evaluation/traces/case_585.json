@@ -1,0 +1,121 @@
+{
+ "case_id": "case_585",
+ "as_of": "2026-07-15",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "sources": [
+    "campaign_25",
+    "case_585"
+   ],
+   "note": "jbl.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_585"
+   },
+   "sources": [
+    "scope_1035",
+    "scope_1036"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_585",
+    "as_of": "2026-07-15"
+   },
+   "sources": [
+    "ad-limit_458",
+    "ad-limit_459"
+   ],
+   "note": "2 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_585",
+    "as_of": "2026-07-15",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "sources": [
+    "delivery_1885",
+    "delivery_1886",
+    "delivery_1887",
+    "outcome-report_3964",
+    "outcome-report_3966",
+    "outcome-report_3968",
+    "secondary-report_1954",
+    "secondary-report_1955",
+    "secondary-report_1956"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-15"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "sources": [
+    "ad_118"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1036"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 40,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_458",
+   "ad-limit_459"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_117|scope_1035": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

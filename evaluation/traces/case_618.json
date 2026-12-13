@@ -1,0 +1,150 @@
+{
+ "case_id": "case_618",
+ "as_of": "2026-03-24",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "sources": [
+    "campaign_09",
+    "case_618"
+   ],
+   "note": "samsung.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_618"
+   },
+   "sources": [
+    "scope_1447",
+    "scope_1448"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_618",
+    "as_of": "2026-03-24"
+   },
+   "sources": [
+    "ad-limit_613",
+    "ad-limit_614",
+    "ad-limit_615",
+    "ad-limit_616"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_618",
+    "as_of": "2026-03-24",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "sources": [
+    "delivery_2459",
+    "delivery_2460",
+    "delivery_2461",
+    "outcome-report_5154",
+    "outcome-report_5156",
+    "outcome-report_5158",
+    "secondary-report_2470",
+    "secondary-report_2471",
+    "secondary-report_2472"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-03-24"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "sources": [
+    "ad_41"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_618",
+    "as_of": "2026-03-24"
+   },
+   "sources": [
+    "ad-limit_613",
+    "ad-limit_614",
+    "ad-limit_615",
+    "ad-limit_616"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_618",
+    "as_of": "2026-03-24"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_614",
+   "ad-limit_615"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "would showing the exact workflow earlier change qualified orders?"
+  },
+  "not_funded": {
+   "ad_45|scope_1447": [
+    "15.0% misses the <= 10% limit"
+   ]
+  }
+ }
+}

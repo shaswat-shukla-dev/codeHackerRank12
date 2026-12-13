@@ -1,0 +1,100 @@
+{
+ "case_id": "case_567",
+ "as_of": "2026-11-05",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "sources": [
+    "campaign_08",
+    "case_567"
+   ],
+   "note": "apple.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_567"
+   },
+   "sources": [
+    "scope_1025",
+    "scope_1026"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_567",
+    "as_of": "2026-11-05"
+   },
+   "sources": [
+    "ad-limit_442",
+    "ad-limit_443",
+    "ad-limit_444",
+    "ad-limit_445"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_567",
+    "as_of": "2026-11-05",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary_metric": "invalid_estimate_rate"
+   },
+   "sources": [
+    "delivery_1873",
+    "delivery_1874",
+    "outcome-report_3938",
+    "outcome-report_3940",
+    "secondary-report_1942",
+    "secondary-report_1943"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-11-05"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1025"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_443",
+   "ad-limit_445"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_38|scope_1026": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

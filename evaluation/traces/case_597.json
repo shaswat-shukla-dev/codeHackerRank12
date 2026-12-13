@@ -1,0 +1,98 @@
+{
+ "case_id": "case_597",
+ "as_of": "2026-12-16",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "sources": [
+    "campaign_02",
+    "case_597"
+   ],
+   "note": "target.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_597"
+   },
+   "sources": [
+    "scope_642"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_597",
+    "as_of": "2026-12-16"
+   },
+   "sources": [
+    "ad-limit_125"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_597",
+    "as_of": "2026-12-16",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "sources": [
+    "delivery_1293",
+    "delivery_1294",
+    "outcome-report_2719",
+    "outcome-report_2720",
+    "secondary-report_1362",
+    "secondary-report_1363"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-12-16"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated": 63,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_125"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 10
+  },
+  "not_funded": {
+   "ad_09|scope_642": [
+    "primary result pending",
+    "only None confirmed outcomes (minimum 10)"
+   ]
+  }
+ }
+}

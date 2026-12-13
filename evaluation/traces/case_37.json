@@ -1,0 +1,121 @@
+{
+ "case_id": "case_37",
+ "as_of": "2026-10-15",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "sources": [
+    "campaign_21",
+    "case_37"
+   ],
+   "note": "puma.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_37"
+   },
+   "sources": [
+    "scope_655",
+    "scope_656"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_37",
+    "as_of": "2026-10-15"
+   },
+   "sources": [
+    "ad-limit_131",
+    "ad-limit_132"
+   ],
+   "note": "2 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_37",
+    "as_of": "2026-10-15",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_1314",
+    "delivery_1315",
+    "delivery_1316",
+    "outcome-report_2768",
+    "outcome-report_2770",
+    "outcome-report_2772",
+    "secondary-report_1383",
+    "secondary-report_1384",
+    "secondary-report_1385"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-10-15"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "sources": [
+    "ad_98"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_655"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_656"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 30,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_131",
+   "ad-limit_132"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_97|scope_655": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

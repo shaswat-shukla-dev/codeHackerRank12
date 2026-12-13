@@ -1,0 +1,150 @@
+{
+ "case_id": "case_631",
+ "as_of": "2026-10-14",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "sources": [
+    "campaign_21",
+    "case_631"
+   ],
+   "note": "puma.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_631"
+   },
+   "sources": [
+    "scope_1451",
+    "scope_1452"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_631",
+    "as_of": "2026-10-14"
+   },
+   "sources": [
+    "ad-limit_621",
+    "ad-limit_622",
+    "ad-limit_623",
+    "ad-limit_624"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_631",
+    "as_of": "2026-10-14",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_2465",
+    "delivery_2466",
+    "delivery_2467",
+    "outcome-report_5166",
+    "outcome-report_5168",
+    "outcome-report_5170",
+    "secondary-report_2476",
+    "secondary-report_2477",
+    "secondary-report_2478"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-10-14"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "sources": [
+    "ad_97"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_631",
+    "as_of": "2026-10-14"
+   },
+   "sources": [
+    "ad-limit_621",
+    "ad-limit_622",
+    "ad-limit_623",
+    "ad-limit_624"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_631",
+    "as_of": "2026-10-14"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_622",
+   "ad-limit_623"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "does moving the first-order cue earlier reduce low-intent installs?"
+  },
+  "not_funded": {
+   "ad_99|scope_1451": [
+    "15.0% misses the <= 10% limit"
+   ]
+  }
+ }
+}

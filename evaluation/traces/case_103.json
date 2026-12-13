@@ -1,0 +1,107 @@
+{
+ "case_id": "case_103",
+ "as_of": "2026-01-15",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "sources": [
+    "campaign_12",
+    "case_103"
+   ],
+   "note": "ramp.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_103"
+   },
+   "sources": [
+    "scope_1115",
+    "scope_1116"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_103",
+    "as_of": "2026-01-15"
+   },
+   "sources": [
+    "ad-limit_643",
+    "ad-limit_644",
+    "ad-limit_645",
+    "ad-limit_646",
+    "ad-limit_647",
+    "ad-limit_648"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_103",
+    "as_of": "2026-01-15",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary_metric": "qualified_demo_no_show_rate"
+   },
+   "sources": [
+    "delivery_2008",
+    "delivery_2009",
+    "delivery_2010",
+    "outcome-report_4219",
+    "outcome-report_4221",
+    "outcome-report_4223",
+    "secondary-report_2071",
+    "secondary-report_2072",
+    "secondary-report_2073"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-01-15"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_644",
+   "ad-limit_647"
+  ],
+  "model_notes": [],
+  "directives": {
+   "review_date_mentioned": true
+  },
+  "not_funded": {
+   "ad_55|scope_1115": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

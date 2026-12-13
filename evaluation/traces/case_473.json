@@ -1,0 +1,100 @@
+{
+ "case_id": "case_473",
+ "as_of": "2026-11-05",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "sources": [
+    "campaign_08",
+    "case_473"
+   ],
+   "note": "apple.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_473"
+   },
+   "sources": [
+    "scope_951",
+    "scope_952"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_473",
+    "as_of": "2026-11-05"
+   },
+   "sources": [
+    "ad-limit_370",
+    "ad-limit_371",
+    "ad-limit_372",
+    "ad-limit_373"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_473",
+    "as_of": "2026-11-05",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary_metric": "invalid_estimate_rate"
+   },
+   "sources": [
+    "delivery_1769",
+    "delivery_1770",
+    "outcome-report_3718",
+    "outcome-report_3720",
+    "secondary-report_1838",
+    "secondary-report_1839"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-11-05"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_952"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_371",
+   "ad-limit_373"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_37|scope_951": [
+    "ad limit is $0 (Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred.)"
+   ]
+  }
+ }
+}

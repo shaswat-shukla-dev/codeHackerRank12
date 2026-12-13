@@ -1,0 +1,121 @@
+{
+ "case_id": "case_529",
+ "as_of": "2026-09-24",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "sources": [
+    "campaign_20",
+    "case_529"
+   ],
+   "note": "nike.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_529"
+   },
+   "sources": [
+    "scope_994",
+    "scope_995"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_529",
+    "as_of": "2026-09-24"
+   },
+   "sources": [
+    "ad-limit_412",
+    "ad-limit_413"
+   ],
+   "note": "2 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_529",
+    "as_of": "2026-09-24",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "sources": [
+    "delivery_1826",
+    "delivery_1827",
+    "delivery_1828",
+    "outcome-report_3837",
+    "outcome-report_3839",
+    "outcome-report_3841",
+    "secondary-report_1895",
+    "secondary-report_1896",
+    "secondary-report_1897"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-09-24"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "sources": [
+    "ad_93"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 28,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_412",
+   "ad-limit_413"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_92|scope_994": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

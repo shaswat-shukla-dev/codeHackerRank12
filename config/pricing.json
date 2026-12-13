@@ -1,0 +1,6 @@
+{
+  "_comment": "USD per million tokens. Claude Sonnet 5.5 list price as reported by third-party trackers (input $2, output $10); verify against Anthropic's pricing page before quoting. The usage report multiplies token counts by these numbers.",
+  "usd_per_million_tokens": {
+    "claude-sonnet-5-5": {"input": 2.0, "output": 10.0}
+  }
+}

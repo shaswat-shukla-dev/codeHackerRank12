@@ -1,0 +1,132 @@
+{
+ "case_id": "case_244",
+ "as_of": "2026-02-21",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "sources": [
+    "campaign_05",
+    "case_244"
+   ],
+   "note": "postman.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_244"
+   },
+   "sources": [
+    "scope_146",
+    "scope_147"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_244",
+    "as_of": "2026-02-21"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_244",
+    "as_of": "2026-02-21",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "sources": [
+    "delivery_552",
+    "delivery_553",
+    "delivery_554",
+    "outcome-report_1160",
+    "outcome-report_1162",
+    "outcome-report_1164",
+    "secondary-report_642",
+    "secondary-report_643",
+    "secondary-report_644"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-02-21"
+   },
+   "sources": [
+    "ab-test_244"
+   ],
+   "note": "1 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_244",
+    "as_of": "2026-02-21",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "sources": [
+    "delivery_552",
+    "delivery_553",
+    "delivery_554",
+    "outcome-report_1160",
+    "outcome-report_1162",
+    "outcome-report_1164",
+    "secondary-report_642",
+    "secondary-report_643",
+    "secondary-report_644"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 7,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "sources": [
+    "ad_150"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_24|scope_146": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

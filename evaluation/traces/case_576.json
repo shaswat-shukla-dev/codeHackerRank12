@@ -1,0 +1,100 @@
+{
+ "case_id": "case_576",
+ "as_of": "2026-04-08",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "sources": [
+    "campaign_13",
+    "case_576"
+   ],
+   "note": "fanout.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_576"
+   },
+   "sources": [
+    "scope_1031",
+    "scope_1032"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_576",
+    "as_of": "2026-04-08"
+   },
+   "sources": [
+    "ad-limit_452",
+    "ad-limit_453",
+    "ad-limit_454",
+    "ad-limit_455"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_576",
+    "as_of": "2026-04-08",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "sources": [
+    "delivery_1880",
+    "delivery_1881",
+    "outcome-report_3953",
+    "outcome-report_3955",
+    "secondary-report_1949",
+    "secondary-report_1950"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-04-08"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1032"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated": 68,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_453",
+   "ad-limit_455"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_58|scope_1031": [
+    "ad limit is $0 (Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.)"
+   ]
+  }
+ }
+}

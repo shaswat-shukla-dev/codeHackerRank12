@@ -1,0 +1,97 @@
+{
+ "case_id": "case_380",
+ "as_of": "2026-12-11",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "sources": [
+    "campaign_04",
+    "case_380"
+   ],
+   "note": "cadbury.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_380"
+   },
+   "sources": [
+    "scope_521",
+    "scope_522"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_380",
+    "as_of": "2026-12-11"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_380",
+    "as_of": "2026-12-11",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "approved_poster_share_of_qr_entries"
+   },
+   "sources": [
+    "delivery_1107",
+    "delivery_1108",
+    "delivery_1109",
+    "outcome-report_2305",
+    "outcome-report_2306",
+    "outcome-report_2308",
+    "secondary-report_1176",
+    "secondary-report_1177",
+    "secondary-report_1178",
+    "secondary-report_2513",
+    "secondary-report_2514"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-12-11"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_23|scope_521": [
+    "81.67% misses the >= 85% limit"
+   ]
+  }
+ }
+}

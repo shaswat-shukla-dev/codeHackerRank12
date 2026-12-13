@@ -1,0 +1,100 @@
+{
+ "case_id": "case_436",
+ "as_of": "2026-12-17",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "sources": [
+    "campaign_15",
+    "case_436"
+   ],
+   "note": "red-bull.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_436"
+   },
+   "sources": [
+    "scope_919",
+    "scope_920"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_436",
+    "as_of": "2026-12-17"
+   },
+   "sources": [
+    "ad-limit_340",
+    "ad-limit_341",
+    "ad-limit_342",
+    "ad-limit_343"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_436",
+    "as_of": "2026-12-17",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary_metric": "stock_related_cancellation_rate"
+   },
+   "sources": [
+    "delivery_1720",
+    "delivery_1721",
+    "outcome-report_3615",
+    "outcome-report_3617",
+    "secondary-report_1789",
+    "secondary-report_1790"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-12-17"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_920"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated": 73,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_341",
+   "ad-limit_343"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_67|scope_919": [
+    "ad limit is $0 (Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.)"
+   ]
+  }
+ }
+}

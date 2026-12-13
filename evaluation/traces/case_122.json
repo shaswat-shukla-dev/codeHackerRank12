@@ -1,0 +1,147 @@
+{
+ "case_id": "case_122",
+ "as_of": "2026-07-22",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "sources": [
+    "campaign_22",
+    "case_122"
+   ],
+   "note": "chagee.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_122"
+   },
+   "sources": [
+    "scope_325",
+    "scope_326"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_122",
+    "as_of": "2026-07-22"
+   },
+   "sources": [
+    "ad-limit_66",
+    "ad-limit_67",
+    "ad-limit_68"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_122",
+    "as_of": "2026-07-22",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "sources": [
+    "delivery_807",
+    "delivery_808",
+    "delivery_809",
+    "outcome-report_1613",
+    "outcome-report_1615",
+    "outcome-report_1617",
+    "secondary-report_876",
+    "secondary-report_877",
+    "secondary-report_878"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-22"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "sources": [
+    "ad_102"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_122",
+    "as_of": "2026-07-22"
+   },
+   "sources": [
+    "ad-limit_66",
+    "ad-limit_67",
+    "ad-limit_68"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_122",
+    "as_of": "2026-07-22"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "allocation_usd": 68
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_326"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated": 37,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_67"
+  ],
+  "model_notes": [],
+  "directives": {
+   "per_arm_min_usd": 27.0,
+   "wants_test": true,
+   "review_date_mentioned": true
+  },
+  "not_funded": {
+   "ad_101|scope_325": [
+    "10.71% misses the <= 8% limit"
+   ]
+  }
+ }
+}

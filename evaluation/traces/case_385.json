@@ -1,0 +1,100 @@
+{
+ "case_id": "case_385",
+ "as_of": "2026-10-15",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "sources": [
+    "campaign_21",
+    "case_385"
+   ],
+   "note": "puma.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_385"
+   },
+   "sources": [
+    "scope_890",
+    "scope_891"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_385",
+    "as_of": "2026-10-15"
+   },
+   "sources": [
+    "ad-limit_314",
+    "ad-limit_315",
+    "ad-limit_316",
+    "ad-limit_317"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_385",
+    "as_of": "2026-10-15",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_1679",
+    "delivery_1680",
+    "outcome-report_3530",
+    "outcome-report_3532",
+    "secondary-report_1748",
+    "secondary-report_1749"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-10-15"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 65,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_315",
+   "ad-limit_317"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_97|scope_890": [
+    "ad limit is $0 (Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred.)"
+   ]
+  }
+ }
+}

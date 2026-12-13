@@ -1,0 +1,146 @@
+{
+ "case_id": "case_236",
+ "as_of": "2026-06-04",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "sources": [
+    "campaign_03",
+    "case_236"
+   ],
+   "note": "starbucks.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_236"
+   },
+   "sources": [
+    "scope_1179",
+    "scope_1180"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_236",
+    "as_of": "2026-06-04"
+   },
+   "sources": [
+    "ad-limit_625",
+    "ad-limit_626",
+    "ad-limit_627",
+    "ad-limit_628",
+    "ad-limit_629",
+    "ad-limit_630"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_236",
+    "as_of": "2026-06-04",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_2097",
+    "delivery_2098",
+    "delivery_2099",
+    "outcome-report_4406",
+    "outcome-report_4408",
+    "outcome-report_4410",
+    "secondary-report_2146",
+    "secondary-report_2147",
+    "secondary-report_2148"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-06-04"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "sources": [
+    "ad_12"
+   ],
+   "note": "text_only; media read=False; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_236",
+    "as_of": "2026-06-04"
+   },
+   "sources": [
+    "ad-limit_625",
+    "ad-limit_626",
+    "ad-limit_627",
+    "ad-limit_628",
+    "ad-limit_629",
+    "ad-limit_630"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_236",
+    "as_of": "2026-06-04"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_626",
+   "ad-limit_629"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_13|scope_1179": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "case_id": "case_629",
+ "as_of": "2026-04-23",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "sources": [
+    "campaign_17",
+    "case_629"
+   ],
+   "note": "renault.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_629"
+   },
+   "sources": [
+    "scope_1077",
+    "scope_1078"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_629",
+    "as_of": "2026-04-23"
+   },
+   "sources": [
+    "ad-limit_483",
+    "ad-limit_484",
+    "ad-limit_485",
+    "ad-limit_486"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_629",
+    "as_of": "2026-04-23",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "sources": [
+    "delivery_1955",
+    "delivery_1956",
+    "outcome-report_4109",
+    "outcome-report_4111",
+    "secondary-report_2024",
+    "secondary-report_2025"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-04-23"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "sources": [
+    "ad_76"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_629",
+    "as_of": "2026-04-23"
+   },
+   "sources": [
+    "ad-limit_483",
+    "ad-limit_484",
+    "ad-limit_485",
+    "ad-limit_486"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_629",
+    "as_of": "2026-04-23"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1078"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_484",
+   "ad-limit_486"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true
+  },
+  "not_funded": {
+   "ad_75|scope_1077": [
+    "ad limit is $0 (Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.)"
+   ]
+  }
+ }
+}

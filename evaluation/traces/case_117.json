@@ -1,0 +1,111 @@
+{
+ "case_id": "case_117",
+ "as_of": "2026-12-12",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "sources": [
+    "campaign_04",
+    "case_117"
+   ],
+   "note": "cadbury.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_117"
+   },
+   "sources": [
+    "scope_706",
+    "scope_707",
+    "scope_708"
+   ],
+   "note": "3 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_117",
+    "as_of": "2026-12-12"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_117",
+    "as_of": "2026-12-12",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "sources": [
+    "delivery_1393",
+    "delivery_1394",
+    "delivery_1395",
+    "delivery_1396",
+    "delivery_1397",
+    "delivery_1398",
+    "outcome-report_2934",
+    "outcome-report_2936",
+    "outcome-report_2938",
+    "outcome-report_2940",
+    "outcome-report_2942",
+    "outcome-report_2944",
+    "secondary-report_1462",
+    "secondary-report_1463",
+    "secondary-report_1464",
+    "secondary-report_1465",
+    "secondary-report_1466",
+    "secondary-report_1467"
+   ],
+   "note": "6 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 6,
+    "as_of": "2026-12-12"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_23|scope_706": [
+    "budget or cap already used by better placements"
+   ],
+   "ad_21|scope_707": [
+    "scope cap is $0"
+   ],
+   "ad_23|scope_707": [
+    "scope cap is $0"
+   ]
+  }
+ }
+}

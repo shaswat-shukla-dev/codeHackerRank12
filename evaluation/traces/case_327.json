@@ -1,0 +1,98 @@
+{
+ "case_id": "case_327",
+ "as_of": "2026-11-17",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "sources": [
+    "campaign_19",
+    "case_327"
+   ],
+   "note": "flipkart.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_327"
+   },
+   "sources": [
+    "scope_492"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_327",
+    "as_of": "2026-11-17"
+   },
+   "sources": [
+    "ad-limit_104"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_327",
+    "as_of": "2026-11-17",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "sources": [
+    "delivery_1064",
+    "delivery_1065",
+    "outcome-report_2205",
+    "outcome-report_2206",
+    "secondary-report_1133",
+    "secondary-report_1134"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-11-17"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 60,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_104"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 11
+  },
+  "not_funded": {
+   "ad_85|scope_492": [
+    "primary result pending",
+    "only None confirmed outcomes (minimum 11)"
+   ]
+  }
+ }
+}

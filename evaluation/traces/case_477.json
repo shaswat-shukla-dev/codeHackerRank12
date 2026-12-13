@@ -1,0 +1,118 @@
+{
+ "case_id": "case_477",
+ "as_of": "2026-06-04",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "sources": [
+    "campaign_03",
+    "case_477"
+   ],
+   "note": "starbucks.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_477"
+   },
+   "sources": [
+    "scope_568",
+    "scope_569"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_477",
+    "as_of": "2026-06-04"
+   },
+   "sources": [
+    "ad-limit_719",
+    "ad-limit_720",
+    "ad-limit_721"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_477",
+    "as_of": "2026-06-04",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_1178",
+    "delivery_1179",
+    "delivery_1180",
+    "outcome-report_2462",
+    "outcome-report_2464",
+    "outcome-report_2467",
+    "secondary-report_1247",
+    "secondary-report_1248",
+    "secondary-report_1249"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-06-04"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "allocation_usd": 116
+   }
+  ],
+  "unallocated": 14,
+  "blocked_reason": null,
+  "block_choice": {
+   "ad_id": "ad_12",
+   "scope_id": "scope_568",
+   "price": 116.0,
+   "projected": 18,
+   "net": null,
+   "alternatives": [
+    [
+     "ad_13",
+     "scope_568",
+     12,
+     null
+    ]
+   ]
+  },
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_719",
+   "ad-limit_721"
+  ],
+  "model_notes": [],
+  "directives": {
+   "block_mode": true
+  },
+  "not_funded": {
+   "ad_13|scope_568": [
+    "a better signed block was booked (at most one block)"
+   ]
+  }
+ }
+}

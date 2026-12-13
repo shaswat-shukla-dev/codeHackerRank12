@@ -1,0 +1,154 @@
+{
+ "case_id": "case_528",
+ "as_of": "2026-10-17",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "sources": [
+    "campaign_21",
+    "case_528"
+   ],
+   "note": "puma.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_528"
+   },
+   "sources": [
+    "scope_211",
+    "scope_212"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_528",
+    "as_of": "2026-10-17"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_528",
+    "as_of": "2026-10-17",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_651",
+    "delivery_652",
+    "delivery_653",
+    "outcome-report_1358",
+    "outcome-report_1360",
+    "outcome-report_1362",
+    "secondary-report_745",
+    "secondary-report_746",
+    "secondary-report_747"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-10-17"
+   },
+   "sources": [
+    "ab-test_528"
+   ],
+   "note": "1 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_528",
+    "as_of": "2026-10-17",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_651",
+    "delivery_652",
+    "delivery_653",
+    "outcome-report_1358",
+    "outcome-report_1360",
+    "outcome-report_1362",
+    "secondary-report_745",
+    "secondary-report_746",
+    "secondary-report_747"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 7,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "sources": [
+    "ad_174"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_528",
+    "as_of": "2026-10-17"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 9,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_528",
+    "as_of": "2026-10-17"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "review_date_mentioned": true
+  },
+  "not_funded": {
+   "ad_97|scope_211": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

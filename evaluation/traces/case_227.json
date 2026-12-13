@@ -1,0 +1,99 @@
+{
+ "case_id": "case_227",
+ "as_of": "2026-06-17",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "sources": [
+    "campaign_26",
+    "case_227"
+   ],
+   "note": "bose.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_227"
+   },
+   "sources": [
+    "scope_435"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_227",
+    "as_of": "2026-06-17"
+   },
+   "sources": [
+    "ad-limit_92"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_227",
+    "as_of": "2026-06-17",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "sources": [
+    "delivery_975",
+    "delivery_976",
+    "outcome-report_1999",
+    "outcome-report_2000",
+    "secondary-report_1044",
+    "secondary-report_1045"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-06-17"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_92"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 10
+  },
+  "not_funded": {
+   "ad_123|scope_435": [
+    "primary result pending",
+    "only None confirmed outcomes (minimum 10)",
+    "contribution terms not in force"
+   ]
+  }
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "case_id": "case_542",
+ "as_of": "2026-10-25",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "sources": [
+    "campaign_23",
+    "case_542"
+   ],
+   "note": "stripe.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_542"
+   },
+   "sources": [
+    "scope_606",
+    "scope_607"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_542",
+    "as_of": "2026-10-25"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_542",
+    "as_of": "2026-10-25",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary_metric": "live_mode_misrouting_rate"
+   },
+   "sources": [
+    "delivery_1237",
+    "delivery_1238",
+    "delivery_1239",
+    "outcome-report_2593",
+    "outcome-report_2595",
+    "outcome-report_2597",
+    "secondary-report_1306",
+    "secondary-report_1307",
+    "secondary-report_1308"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-10-25"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "sources": [
+    "ad_108"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_542",
+    "as_of": "2026-10-25"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_542",
+    "as_of": "2026-10-25"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_107|scope_606": [
+    "3.0% misses the <= 2% limit"
+   ]
+  }
+ }
+}

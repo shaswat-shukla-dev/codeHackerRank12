@@ -1,0 +1,97 @@
+{
+ "case_id": "case_621",
+ "as_of": "2026-11-17",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "sources": [
+    "campaign_19",
+    "case_621"
+   ],
+   "note": "flipkart.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_621"
+   },
+   "sources": [
+    "scope_648"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_621",
+    "as_of": "2026-11-17"
+   },
+   "sources": [
+    "ad-limit_128"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_621",
+    "as_of": "2026-11-17",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "sources": [
+    "delivery_1302",
+    "delivery_1303",
+    "outcome-report_2741",
+    "outcome-report_2743",
+    "secondary-report_1371",
+    "secondary-report_1372"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-11-17"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_128"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 11
+  },
+  "not_funded": {
+   "ad_86|scope_648": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

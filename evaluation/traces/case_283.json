@@ -1,0 +1,144 @@
+{
+ "case_id": "case_283",
+ "as_of": "2026-03-28",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "sources": [
+    "campaign_09",
+    "case_283"
+   ],
+   "note": "samsung.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_283"
+   },
+   "sources": [
+    "scope_1210",
+    "scope_1211"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_283",
+    "as_of": "2026-03-28"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_283",
+    "as_of": "2026-03-28",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "sources": [
+    "delivery_2140",
+    "delivery_2141",
+    "delivery_2142",
+    "outcome-report_4494",
+    "outcome-report_4496",
+    "outcome-report_4498",
+    "secondary-report_2185",
+    "secondary-report_2186",
+    "secondary-report_2187"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-03-28"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "sources": [
+    "ad_41"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_peer_context",
+   "args": {
+    "campaign_id": "campaign_09",
+    "reference": "delivery_2143"
+   },
+   "sources": [
+    "ad_44",
+    "delivery_2143"
+   ],
+   "note": "1 peer ads, 1 reference extract"
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_283",
+    "as_of": "2026-03-28"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 9,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_283",
+    "as_of": "2026-03-28"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "wants_peer": true,
+   "reference_delivery": "delivery_2143"
+  },
+  "not_funded": {
+   "ad_42|scope_1210": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

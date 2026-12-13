@@ -1,0 +1,100 @@
+{
+ "case_id": "case_574",
+ "as_of": "2026-05-14",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "sources": [
+    "campaign_07",
+    "case_574"
+   ],
+   "note": "dailyobjects.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_574"
+   },
+   "sources": [
+    "scope_1027",
+    "scope_1028"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_574",
+    "as_of": "2026-05-14"
+   },
+   "sources": [
+    "ad-limit_446",
+    "ad-limit_447",
+    "ad-limit_448",
+    "ad-limit_449"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_574",
+    "as_of": "2026-05-14",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary_metric": "eligible_case_return_rate"
+   },
+   "sources": [
+    "delivery_1875",
+    "delivery_1876",
+    "outcome-report_3942",
+    "outcome-report_3944",
+    "secondary-report_1944",
+    "secondary-report_1945"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-05-14"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_447",
+   "ad-limit_449"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_34|scope_1028": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "case_id": "case_365",
+ "as_of": "2026-05-06",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "sources": [
+    "campaign_27",
+    "case_365"
+   ],
+   "note": "hersheys.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_365"
+   },
+   "sources": [
+    "scope_877",
+    "scope_878"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_365",
+    "as_of": "2026-05-06"
+   },
+   "sources": [
+    "ad-limit_296",
+    "ad-limit_297",
+    "ad-limit_298",
+    "ad-limit_299"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_365",
+    "as_of": "2026-05-06",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "sources": [
+    "delivery_1662",
+    "delivery_1663",
+    "outcome-report_3495",
+    "outcome-report_3497",
+    "secondary-report_1731",
+    "secondary-report_1732"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-05-06"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_877"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_297",
+   "ad-limit_299"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_128|scope_878": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

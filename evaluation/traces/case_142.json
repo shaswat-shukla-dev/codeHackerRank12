@@ -1,0 +1,123 @@
+{
+ "case_id": "case_142",
+ "as_of": "2026-05-09",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "sources": [
+    "campaign_27",
+    "case_142"
+   ],
+   "note": "hersheys.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_142"
+   },
+   "sources": [
+    "scope_1135",
+    "scope_1136",
+    "scope_1137"
+   ],
+   "note": "3 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_142",
+    "as_of": "2026-05-09"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_142",
+    "as_of": "2026-05-09",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "sources": [
+    "delivery_2036",
+    "delivery_2037",
+    "delivery_2038",
+    "delivery_2039",
+    "outcome-report_4279",
+    "outcome-report_4281",
+    "outcome-report_4283",
+    "secondary-report_2095",
+    "secondary-report_2096",
+    "secondary-report_2097"
+   ],
+   "note": "4 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 4,
+    "as_of": "2026-05-09"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "sources": [
+    "ad_127"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_peer_context",
+   "args": {
+    "campaign_id": "campaign_27",
+    "reference": "delivery_2039"
+   },
+   "sources": [
+    "delivery_2039"
+   ],
+   "note": "0 peer ads, 1 reference extract"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_peer": true,
+   "reference_delivery": "delivery_2039"
+  },
+  "not_funded": {
+   "ad_128|scope_1136": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

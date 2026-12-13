@@ -1,0 +1,111 @@
+{
+ "case_id": "case_547",
+ "as_of": "2026-06-20",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "sources": [
+    "campaign_26",
+    "case_547"
+   ],
+   "note": "bose.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_547"
+   },
+   "sources": [
+    "scope_1010",
+    "scope_1011",
+    "scope_1012"
+   ],
+   "note": "3 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_547",
+    "as_of": "2026-06-20"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_547",
+    "as_of": "2026-06-20",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "sources": [
+    "delivery_1852",
+    "delivery_1853",
+    "delivery_1854",
+    "delivery_1855",
+    "delivery_1856",
+    "delivery_1857",
+    "outcome-report_3893",
+    "outcome-report_3895",
+    "outcome-report_3897",
+    "outcome-report_3899",
+    "outcome-report_3901",
+    "outcome-report_3903",
+    "secondary-report_1921",
+    "secondary-report_1922",
+    "secondary-report_1923",
+    "secondary-report_1924",
+    "secondary-report_1925",
+    "secondary-report_1926"
+   ],
+   "note": "6 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 6,
+    "as_of": "2026-06-20"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_123|scope_1010": [
+    "scope cap is $0"
+   ],
+   "ad_124|scope_1010": [
+    "scope cap is $0"
+   ],
+   "ad_123|scope_1011": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

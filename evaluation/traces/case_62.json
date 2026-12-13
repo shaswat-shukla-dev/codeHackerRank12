@@ -1,0 +1,113 @@
+{
+ "case_id": "case_62",
+ "as_of": "2026-10-07",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "sources": [
+    "campaign_29",
+    "case_62"
+   ],
+   "note": "cursor.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_62"
+   },
+   "sources": [
+    "scope_674",
+    "scope_675"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_62",
+    "as_of": "2026-10-07"
+   },
+   "sources": [
+    "ad-limit_137",
+    "ad-limit_138",
+    "ad-limit_139",
+    "ad-limit_140"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_62",
+    "as_of": "2026-10-07",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "sources": [
+    "delivery_1345",
+    "delivery_1346",
+    "outcome-report_2833",
+    "outcome-report_2835",
+    "secondary-report_1414",
+    "secondary-report_1415"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-10-07"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "sources": [
+    "ad_136"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated": 63,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_138",
+   "ad-limit_140"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_135|scope_674": [
+    "ad limit is $0 (Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred.)"
+   ]
+  }
+ }
+}

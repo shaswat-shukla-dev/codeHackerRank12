@@ -1,0 +1,146 @@
+{
+ "case_id": "case_193",
+ "as_of": "2026-07-26",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "sources": [
+    "campaign_22",
+    "case_193"
+   ],
+   "note": "chagee.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_193"
+   },
+   "sources": [
+    "scope_1163",
+    "scope_1164",
+    "scope_1165"
+   ],
+   "note": "3 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_193",
+    "as_of": "2026-07-26"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_193",
+    "as_of": "2026-07-26",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "sources": [
+    "delivery_2075",
+    "delivery_2076",
+    "delivery_2077",
+    "delivery_2078",
+    "outcome-report_4360",
+    "outcome-report_4362",
+    "outcome-report_4364",
+    "secondary-report_2128",
+    "secondary-report_2129",
+    "secondary-report_2130"
+   ],
+   "note": "4 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 4,
+    "as_of": "2026-07-26"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "sources": [
+    "ad_102"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_peer_context",
+   "args": {
+    "campaign_id": "campaign_22",
+    "reference": "delivery_2078"
+   },
+   "sources": [
+    "ad_105",
+    "delivery_2078"
+   ],
+   "note": "1 peer ads, 1 reference extract"
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_193",
+    "as_of": "2026-07-26"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 9,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_193",
+    "as_of": "2026-07-26"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "wants_peer": true,
+   "reference_delivery": "delivery_2078"
+  },
+  "not_funded": {
+   "ad_101|scope_1164": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

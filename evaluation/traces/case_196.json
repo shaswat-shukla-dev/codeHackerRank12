@@ -1,0 +1,154 @@
+{
+ "case_id": "case_196",
+ "as_of": "2026-07-04",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "sources": [
+    "campaign_18",
+    "case_196"
+   ],
+   "note": "amazon.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_196"
+   },
+   "sources": [
+    "scope_198",
+    "scope_199"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_196",
+    "as_of": "2026-07-04"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_196",
+    "as_of": "2026-07-04",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "sources": [
+    "delivery_631",
+    "delivery_632",
+    "delivery_633",
+    "outcome-report_1318",
+    "outcome-report_1320",
+    "outcome-report_1322",
+    "secondary-report_724",
+    "secondary-report_725",
+    "secondary-report_726"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-04"
+   },
+   "sources": [
+    "ab-test_196"
+   ],
+   "note": "1 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_196",
+    "as_of": "2026-07-04",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "sources": [
+    "delivery_631",
+    "delivery_632",
+    "delivery_633",
+    "outcome-report_1318",
+    "outcome-report_1320",
+    "outcome-report_1322",
+    "secondary-report_724",
+    "secondary-report_725",
+    "secondary-report_726"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 7,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "sources": [
+    "ad_170"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_196",
+    "as_of": "2026-07-04"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 9,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_196",
+    "as_of": "2026-07-04"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "review_date_mentioned": true
+  },
+  "not_funded": {
+   "ad_81|scope_198": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

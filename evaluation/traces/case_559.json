@@ -1,0 +1,99 @@
+{
+ "case_id": "case_559",
+ "as_of": "2026-12-16",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "sources": [
+    "campaign_11",
+    "case_559"
+   ],
+   "note": "barnes-and-noble.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_559"
+   },
+   "sources": [
+    "scope_622"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_559",
+    "as_of": "2026-12-16"
+   },
+   "sources": [
+    "ad-limit_121"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_559",
+    "as_of": "2026-12-16",
+    "success_event": "retained_eligible_playset_order",
+    "secondary_metric": "late_gift_delivery_rate"
+   },
+   "sources": [
+    "delivery_1262",
+    "delivery_1263",
+    "outcome-report_2650",
+    "outcome-report_2651",
+    "secondary-report_1331",
+    "secondary-report_1332"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-12-16"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_622"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated": 63,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_121"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 11
+  },
+  "not_funded": {
+   "ad_50|scope_622": [
+    "primary result pending",
+    "only None confirmed outcomes (minimum 11)",
+    "contribution terms not in force"
+   ]
+  }
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "case_id": "case_395",
+ "as_of": "2026-11-21",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "sources": [
+    "campaign_19",
+    "case_395"
+   ],
+   "note": "flipkart.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_395"
+   },
+   "sources": [
+    "scope_530",
+    "scope_531"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_395",
+    "as_of": "2026-11-21"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_395",
+    "as_of": "2026-11-21",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "sources": [
+    "delivery_1121",
+    "delivery_1122",
+    "delivery_1123",
+    "outcome-report_2336",
+    "outcome-report_2338",
+    "outcome-report_2340",
+    "secondary-report_1190",
+    "secondary-report_1191",
+    "secondary-report_1192"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-11-21"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "sources": [
+    "ad_86"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_85|scope_530": [
+    "11.0% misses the <= 10% limit"
+   ]
+  }
+ }
+}

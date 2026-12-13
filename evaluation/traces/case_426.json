@@ -1,0 +1,110 @@
+{
+ "case_id": "case_426",
+ "as_of": "2026-12-09",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "sources": [
+    "campaign_04",
+    "case_426"
+   ],
+   "note": "cadbury.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_426"
+   },
+   "sources": [
+    "scope_297",
+    "scope_298"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_426",
+    "as_of": "2026-12-09"
+   },
+   "sources": [
+    "ad-limit_24",
+    "ad-limit_25",
+    "ad-limit_26"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_426",
+    "as_of": "2026-12-09",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "sources": [
+    "delivery_765",
+    "delivery_766",
+    "delivery_767",
+    "outcome-report_1529",
+    "outcome-report_1531",
+    "outcome-report_1533",
+    "secondary-report_834",
+    "secondary-report_835",
+    "secondary-report_836"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-12-09"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_297"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_298"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 46,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_25"
+  ],
+  "model_notes": [],
+  "directives": {
+   "stated_deadline": "2026-12-13"
+  },
+  "not_funded": {
+   "ad_23|scope_297": [
+    "10.17% misses the <= 8% limit"
+   ]
+  }
+ }
+}

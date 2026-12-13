@@ -1,0 +1,108 @@
+{
+ "case_id": "case_361",
+ "as_of": "2026-11-21",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "sources": [
+    "campaign_19",
+    "case_361"
+   ],
+   "note": "flipkart.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_361"
+   },
+   "sources": [
+    "scope_513",
+    "scope_514"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_361",
+    "as_of": "2026-11-21"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_361",
+    "as_of": "2026-11-21",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "sources": [
+    "delivery_1095",
+    "delivery_1096",
+    "delivery_1097",
+    "outcome-report_2276",
+    "outcome-report_2278",
+    "outcome-report_2280",
+    "secondary-report_1164",
+    "secondary-report_1165",
+    "secondary-report_1166"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-11-21"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "sources": [
+    "ad_85"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_86|scope_513": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

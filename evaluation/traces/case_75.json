@@ -1,0 +1,118 @@
+{
+ "case_id": "case_75",
+ "as_of": "2026-01-15",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "sources": [
+    "campaign_12",
+    "case_75"
+   ],
+   "note": "ramp.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_75"
+   },
+   "sources": [
+    "scope_1102",
+    "scope_1103"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_75",
+    "as_of": "2026-01-15"
+   },
+   "sources": [
+    "ad-limit_637",
+    "ad-limit_638",
+    "ad-limit_639",
+    "ad-limit_640",
+    "ad-limit_641",
+    "ad-limit_642"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_75",
+    "as_of": "2026-01-15",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary_metric": "qualified_demo_no_show_rate"
+   },
+   "sources": [
+    "delivery_1989",
+    "delivery_1990",
+    "delivery_1991",
+    "outcome-report_4180",
+    "outcome-report_4182",
+    "outcome-report_4184",
+    "secondary-report_2053",
+    "secondary-report_2054",
+    "secondary-report_2055"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-01-15"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "sources": [
+    "ad_54"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_638",
+   "ad-limit_641"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_55|scope_1102": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

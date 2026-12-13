@@ -1,0 +1,134 @@
+{
+ "case_id": "case_63",
+ "as_of": "2026-03-13",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "sources": [
+    "campaign_06",
+    "case_63"
+   ],
+   "note": "att.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_63"
+   },
+   "sources": [
+    "scope_345",
+    "scope_346"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_63",
+    "as_of": "2026-03-13"
+   },
+   "sources": [
+    "ad-limit_707",
+    "ad-limit_708",
+    "ad-limit_709"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_63",
+    "as_of": "2026-03-13",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "sources": [
+    "delivery_837",
+    "delivery_838",
+    "delivery_839",
+    "outcome-report_1681",
+    "outcome-report_1682",
+    "outcome-report_1684",
+    "secondary-report_906",
+    "secondary-report_907",
+    "secondary-report_908"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-03-13"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "sources": [
+    "ad_28"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 131
+   }
+  ],
+  "unallocated": 14,
+  "blocked_reason": null,
+  "block_choice": {
+   "ad_id": "ad_28",
+   "scope_id": "scope_345",
+   "price": 131.0,
+   "projected": 15,
+   "net": null,
+   "alternatives": [
+    [
+     "ad_29",
+     "scope_345",
+     9,
+     null
+    ]
+   ]
+  },
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_707",
+   "ad-limit_709"
+  ],
+  "model_notes": [],
+  "directives": {
+   "block_mode": true,
+   "wants_creative": true,
+   "stated_window": [
+    7,
+    "days"
+   ]
+  },
+  "not_funded": {
+   "ad_29|scope_345": [
+    "a better signed block was booked (at most one block)"
+   ]
+  }
+ }
+}

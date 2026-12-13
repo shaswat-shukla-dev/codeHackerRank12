@@ -1,0 +1,123 @@
+{
+ "case_id": "case_133",
+ "as_of": "2026-01-17",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "sources": [
+    "campaign_12",
+    "case_133"
+   ],
+   "note": "ramp.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_133"
+   },
+   "sources": [
+    "scope_1129",
+    "scope_1130",
+    "scope_1131"
+   ],
+   "note": "3 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_133",
+    "as_of": "2026-01-17"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_133",
+    "as_of": "2026-01-17",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary_metric": "qualified_demo_no_show_rate"
+   },
+   "sources": [
+    "delivery_2028",
+    "delivery_2029",
+    "delivery_2030",
+    "delivery_2031",
+    "outcome-report_4261",
+    "outcome-report_4263",
+    "outcome-report_4265",
+    "secondary-report_2089",
+    "secondary-report_2090",
+    "secondary-report_2091"
+   ],
+   "note": "4 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 4,
+    "as_of": "2026-01-17"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "sources": [
+    "ad_54"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_peer_context",
+   "args": {
+    "campaign_id": "campaign_12",
+    "reference": "delivery_2031"
+   },
+   "sources": [
+    "delivery_2031"
+   ],
+   "note": "0 peer ads, 1 reference extract"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_peer": true,
+   "reference_delivery": "delivery_2031"
+  },
+  "not_funded": {
+   "ad_55|scope_1130": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

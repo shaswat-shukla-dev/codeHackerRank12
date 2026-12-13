@@ -1,0 +1,98 @@
+{
+ "case_id": "case_139",
+ "as_of": "2026-03-24",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "sources": [
+    "campaign_09",
+    "case_139"
+   ],
+   "note": "samsung.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_139"
+   },
+   "sources": [
+    "scope_386"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_139",
+    "as_of": "2026-03-24"
+   },
+   "sources": [
+    "ad-limit_85"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_139",
+    "as_of": "2026-03-24",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "sources": [
+    "delivery_901",
+    "delivery_902",
+    "outcome-report_1831",
+    "outcome-report_1832",
+    "secondary-report_970",
+    "secondary-report_971"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-03-24"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated": 80,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_85"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 9
+  },
+  "not_funded": {
+   "ad_41|scope_386": [
+    "primary result pending",
+    "only None confirmed outcomes (minimum 9)"
+   ]
+  }
+ }
+}

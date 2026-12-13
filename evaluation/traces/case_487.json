@@ -1,0 +1,98 @@
+{
+ "case_id": "case_487",
+ "as_of": "2026-01-27",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "sources": [
+    "campaign_01",
+    "case_487"
+   ],
+   "note": "ikea.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_487"
+   },
+   "sources": [
+    "scope_576"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_487",
+    "as_of": "2026-01-27"
+   },
+   "sources": [
+    "ad-limit_114"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_487",
+    "as_of": "2026-01-27",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "sources": [
+    "delivery_1190",
+    "delivery_1191",
+    "outcome-report_2490",
+    "outcome-report_2491",
+    "secondary-report_1259",
+    "secondary-report_1260"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-01-27"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 60,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_114"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 9
+  },
+  "not_funded": {
+   "ad_01|scope_576": [
+    "primary result pending",
+    "only None confirmed outcomes (minimum 9)"
+   ]
+  }
+ }
+}

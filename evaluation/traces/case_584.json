@@ -1,0 +1,121 @@
+{
+ "case_id": "case_584",
+ "as_of": "2026-03-25",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "sources": [
+    "campaign_09",
+    "case_584"
+   ],
+   "note": "samsung.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_584"
+   },
+   "sources": [
+    "scope_1033",
+    "scope_1034"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_584",
+    "as_of": "2026-03-25"
+   },
+   "sources": [
+    "ad-limit_456",
+    "ad-limit_457"
+   ],
+   "note": "2 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_584",
+    "as_of": "2026-03-25",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary_metric": "eligible_fold8_return_rate"
+   },
+   "sources": [
+    "delivery_1882",
+    "delivery_1883",
+    "delivery_1884",
+    "outcome-report_3957",
+    "outcome-report_3959",
+    "outcome-report_3961",
+    "secondary-report_1951",
+    "secondary-report_1952",
+    "secondary-report_1953"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-03-25"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "sources": [
+    "ad_42"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 45,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_456",
+   "ad-limit_457"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_41|scope_1033": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

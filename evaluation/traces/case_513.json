@@ -1,0 +1,118 @@
+{
+ "case_id": "case_513",
+ "as_of": "2026-07-24",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "sources": [
+    "campaign_22",
+    "case_513"
+   ],
+   "note": "chagee.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_513"
+   },
+   "sources": [
+    "scope_1323",
+    "scope_1324"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_513",
+    "as_of": "2026-07-24"
+   },
+   "sources": [
+    "ad-limit_655",
+    "ad-limit_656",
+    "ad-limit_657",
+    "ad-limit_658",
+    "ad-limit_659",
+    "ad-limit_660"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_513",
+    "as_of": "2026-07-24",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "sources": [
+    "delivery_2295",
+    "delivery_2296",
+    "delivery_2297",
+    "outcome-report_4821",
+    "outcome-report_4823",
+    "outcome-report_4825",
+    "secondary-report_2314",
+    "secondary-report_2316",
+    "secondary-report_2499"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-24"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "sources": [
+    "ad_102"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_656",
+   "ad-limit_659"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_101|scope_1323": [
+    "8.91% misses the <= 8% limit"
+   ]
+  }
+ }
+}

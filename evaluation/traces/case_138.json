@@ -1,0 +1,148 @@
+{
+ "case_id": "case_138",
+ "as_of": "2026-12-09",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "sources": [
+    "campaign_04",
+    "case_138"
+   ],
+   "note": "cadbury.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_138"
+   },
+   "sources": [
+    "scope_295",
+    "scope_296"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_138",
+    "as_of": "2026-12-09"
+   },
+   "sources": [
+    "ad-limit_21",
+    "ad-limit_22",
+    "ad-limit_23"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_138",
+    "as_of": "2026-12-09",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary_metric": "rejected_eligible_area_claim_rate"
+   },
+   "sources": [
+    "delivery_762",
+    "delivery_763",
+    "delivery_764",
+    "outcome-report_1523",
+    "outcome-report_1525",
+    "outcome-report_1527",
+    "secondary-report_831",
+    "secondary-report_832",
+    "secondary-report_833"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-12-09"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "sources": [
+    "ad_21"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_138",
+    "as_of": "2026-12-09"
+   },
+   "sources": [
+    "ad-limit_21",
+    "ad-limit_22",
+    "ad-limit_23"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_138",
+    "as_of": "2026-12-09"
+   },
+   "sources": [
+    "ad-limit_22"
+   ],
+   "note": "1 quote text(s); 1 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 46,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_22"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "stated_deadline": "2026-12-13"
+  },
+  "not_funded": {
+   "ad_23|scope_295": [
+    "10.17% misses the <= 8% limit"
+   ]
+  }
+ }
+}

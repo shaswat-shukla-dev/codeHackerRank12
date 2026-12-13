@@ -1,0 +1,105 @@
+{
+ "case_id": "case_295",
+ "as_of": "2026-01-30",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "sources": [
+    "campaign_01",
+    "case_295"
+   ],
+   "note": "ikea.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_295"
+   },
+   "sources": [
+    "scope_828",
+    "scope_829",
+    "scope_830"
+   ],
+   "note": "3 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_295",
+    "as_of": "2026-01-30"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_295",
+    "as_of": "2026-01-30",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "sources": [
+    "delivery_1586",
+    "delivery_1587",
+    "delivery_1588",
+    "delivery_1589",
+    "delivery_1590",
+    "delivery_1591",
+    "outcome-report_3337",
+    "outcome-report_3339",
+    "outcome-report_3341",
+    "outcome-report_3343",
+    "outcome-report_3345",
+    "outcome-report_3347",
+    "secondary-report_1655",
+    "secondary-report_1656",
+    "secondary-report_1657",
+    "secondary-report_1658",
+    "secondary-report_1659",
+    "secondary-report_1660"
+   ],
+   "note": "6 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 6,
+    "as_of": "2026-01-30"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_828"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_05|scope_828": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

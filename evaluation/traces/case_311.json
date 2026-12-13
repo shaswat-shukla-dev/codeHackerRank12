@@ -1,0 +1,98 @@
+{
+ "case_id": "case_311",
+ "as_of": "2026-08-25",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "sources": [
+    "campaign_28",
+    "case_311"
+   ],
+   "note": "linkedin.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_311"
+   },
+   "sources": [
+    "scope_486"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_311",
+    "as_of": "2026-08-25"
+   },
+   "sources": [
+    "ad-limit_102"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_311",
+    "as_of": "2026-08-25",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "sources": [
+    "delivery_1054",
+    "delivery_1055",
+    "outcome-report_2182",
+    "outcome-report_2183",
+    "secondary-report_1123",
+    "secondary-report_1124"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-08-25"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_486"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 60,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_102"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 8
+  },
+  "not_funded": {
+   "ad_131|scope_486": [
+    "primary result pending",
+    "only None confirmed outcomes (minimum 8)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "case_id": "case_450",
+ "as_of": "2026-05-08",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "sources": [
+    "campaign_27",
+    "case_450"
+   ],
+   "note": "hersheys.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_450"
+   },
+   "sources": [
+    "scope_932",
+    "scope_933",
+    "scope_934"
+   ],
+   "note": "3 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_450",
+    "as_of": "2026-05-08"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_450",
+    "as_of": "2026-05-08",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "sources": [
+    "delivery_1739",
+    "delivery_1740",
+    "delivery_1741",
+    "delivery_1742",
+    "delivery_1743",
+    "delivery_1744",
+    "outcome-report_3656",
+    "outcome-report_3658",
+    "outcome-report_3660",
+    "outcome-report_3662",
+    "outcome-report_3664",
+    "outcome-report_3666",
+    "secondary-report_1808",
+    "secondary-report_1809",
+    "secondary-report_1810",
+    "secondary-report_1811",
+    "secondary-report_1812",
+    "secondary-report_1813"
+   ],
+   "note": "6 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 6,
+    "as_of": "2026-05-08"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_127|scope_932": [
+    "scope cap is $0"
+   ],
+   "ad_128|scope_932": [
+    "scope cap is $0"
+   ],
+   "ad_127|scope_933": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

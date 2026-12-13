@@ -1,0 +1,154 @@
+{
+ "case_id": "case_145",
+ "as_of": "2026-09-25",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "sources": [
+    "campaign_20",
+    "case_145"
+   ],
+   "note": "nike.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_145"
+   },
+   "sources": [
+    "scope_389",
+    "scope_390"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_145",
+    "as_of": "2026-09-25"
+   },
+   "sources": [
+    "ad-limit_749",
+    "ad-limit_750",
+    "ad-limit_751"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_145",
+    "as_of": "2026-09-25",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "sources": [
+    "delivery_906",
+    "delivery_907",
+    "delivery_908",
+    "outcome-report_1843",
+    "outcome-report_1844",
+    "outcome-report_1846",
+    "secondary-report_975",
+    "secondary-report_976",
+    "secondary-report_977"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-09-25"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "sources": [
+    "ad_92"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_145",
+    "as_of": "2026-09-25"
+   },
+   "sources": [
+    "ad-limit_749",
+    "ad-limit_750",
+    "ad-limit_751"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_145",
+    "as_of": "2026-09-25"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": {
+   "ad_id": "ad_92",
+   "scope_id": "scope_389",
+   "price": 125.0,
+   "projected": 18,
+   "net": 343.0,
+   "alternatives": [
+    [
+     "ad_93",
+     "scope_389",
+     24,
+     259.0
+    ]
+   ]
+  },
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_749",
+   "ad-limit_751"
+  ],
+  "model_notes": [],
+  "directives": {
+   "reservation_net": true,
+   "wants_test": true
+  },
+  "not_funded": {
+   "ad_93|scope_389": [
+    "a better signed block was booked (at most one block)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "case_id": "case_221",
+ "as_of": "2026-11-11",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "sources": [
+    "campaign_30",
+    "case_221"
+   ],
+   "note": "github.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_221"
+   },
+   "sources": [
+    "scope_1396",
+    "scope_1397"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_221",
+    "as_of": "2026-11-11"
+   },
+   "sources": [
+    "ad-limit_517",
+    "ad-limit_518",
+    "ad-limit_519",
+    "ad-limit_520"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_221",
+    "as_of": "2026-11-11",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary_metric": "workflow_verification_failure_rate"
+   },
+   "sources": [
+    "delivery_2395",
+    "delivery_2396",
+    "outcome-report_5026",
+    "outcome-report_5028",
+    "secondary-report_2406",
+    "secondary-report_2407"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-11-11"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "sources": [
+    "ad_139"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_221",
+    "as_of": "2026-11-11"
+   },
+   "sources": [
+    "ad-limit_517",
+    "ad-limit_518",
+    "ad-limit_519",
+    "ad-limit_520"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_221",
+    "as_of": "2026-11-11"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1396"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1397"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated": 15,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": [
+   [
+    "ad_139",
+    "ad_140"
+   ],
+   115.0
+  ],
+  "limits_in_force": [
+   "ad-limit_518",
+   "ad-limit_519"
+  ],
+  "model_notes": [],
+  "directives": {
+   "shared_caps": [
+    [
+     [
+      "ad_139",
+      "ad_140"
+     ],
+     138.0,
+     "2026-11-04"
+    ],
+    [
+     [
+      "ad_139",
+      "ad_140"
+     ],
+     115.0,
+     "2026-11-10"
+    ]
+   ],
+   "shared_cap_ads": [
+    "ad_139",
+    "ad_140"
+   ],
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "can a result verification cue improve completed practice runs?"
+  },
+  "not_funded": {}
+ }
+}

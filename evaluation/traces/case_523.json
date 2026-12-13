@@ -1,0 +1,171 @@
+{
+ "case_id": "case_523",
+ "as_of": "2026-11-17",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "sources": [
+    "campaign_19",
+    "case_523"
+   ],
+   "note": "flipkart.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_523"
+   },
+   "sources": [
+    "scope_1439",
+    "scope_1440"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_523",
+    "as_of": "2026-11-17"
+   },
+   "sources": [
+    "ad-limit_601",
+    "ad-limit_602",
+    "ad-limit_603",
+    "ad-limit_604"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_523",
+    "as_of": "2026-11-17",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary_metric": "first_order_delivery_failure_rate"
+   },
+   "sources": [
+    "delivery_2447",
+    "delivery_2448",
+    "outcome-report_5130",
+    "outcome-report_5132",
+    "secondary-report_2458",
+    "secondary-report_2459"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-11-17"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "sources": [
+    "ad_85"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_523",
+    "as_of": "2026-11-17"
+   },
+   "sources": [
+    "ad-limit_601",
+    "ad-limit_602",
+    "ad-limit_603",
+    "ad-limit_604"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_523",
+    "as_of": "2026-11-17"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1439"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1440"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 15,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": [
+   [
+    "ad_85",
+    "ad_86"
+   ],
+   105.0
+  ],
+  "limits_in_force": [
+   "ad-limit_602",
+   "ad-limit_603"
+  ],
+  "model_notes": [],
+  "directives": {
+   "shared_caps": [
+    [
+     [
+      "ad_85",
+      "ad_86"
+     ],
+     128.0,
+     "2026-11-10"
+    ],
+    [
+     [
+      "ad_85",
+      "ad_86"
+     ],
+     105.0,
+     "2026-11-16"
+    ]
+   ],
+   "shared_cap_ads": [
+    "ad_85",
+    "ad_86"
+   ],
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "would stating PIN-code eligibility reduce mismatched clicks?"
+  },
+  "not_funded": {}
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "case_id": "case_82",
+ "as_of": "2026-10-06",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "sources": [
+    "campaign_29",
+    "case_82"
+   ],
+   "note": "cursor.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_82"
+   },
+   "sources": [
+    "scope_1381",
+    "scope_1382"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06"
+   },
+   "sources": [
+    "ad-limit_489",
+    "ad-limit_490",
+    "ad-limit_491",
+    "ad-limit_492"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary_metric": "first_exercise_test_failure_rate"
+   },
+   "sources": [
+    "delivery_2376",
+    "delivery_2377",
+    "outcome-report_4988",
+    "outcome-report_4990",
+    "secondary-report_2387",
+    "secondary-report_2388"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-10-06"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "sources": [
+    "ad_135"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06"
+   },
+   "sources": [
+    "ad-limit_489",
+    "ad-limit_490",
+    "ad-limit_491",
+    "ad-limit_492"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_82",
+    "as_of": "2026-10-06"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 38
+   }
+  ],
+  "unallocated": 15,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": [
+   [
+    "ad_135",
+    "ad_136"
+   ],
+   110.0
+  ],
+  "limits_in_force": [
+   "ad-limit_490",
+   "ad-limit_491"
+  ],
+  "model_notes": [],
+  "directives": {
+   "shared_caps": [
+    [
+     [
+      "ad_135",
+      "ad_136"
+     ],
+     133.0,
+     "2026-09-29"
+    ],
+    [
+     [
+      "ad_135",
+      "ad_136"
+     ],
+     110.0,
+     "2026-10-05"
+    ]
+   ],
+   "shared_cap_ads": [
+    "ad_135",
+    "ad_136"
+   ],
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "should the ad show a passing test result before the demo preview?"
+  },
+  "not_funded": {}
+ }
+}

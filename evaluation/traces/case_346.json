@@ -1,0 +1,130 @@
+{
+ "case_id": "case_346",
+ "as_of": "2026-09-25",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "sources": [
+    "campaign_20",
+    "case_346"
+   ],
+   "note": "nike.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_346"
+   },
+   "sources": [
+    "scope_504",
+    "scope_505"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_346",
+    "as_of": "2026-09-25"
+   },
+   "sources": [
+    "ad-limit_752",
+    "ad-limit_753",
+    "ad-limit_754"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_346",
+    "as_of": "2026-09-25",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "sources": [
+    "delivery_1081",
+    "delivery_1082",
+    "delivery_1083",
+    "outcome-report_2244",
+    "outcome-report_2246",
+    "outcome-report_2249",
+    "secondary-report_1150",
+    "secondary-report_1151",
+    "secondary-report_1152"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-09-25"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "sources": [
+    "ad_93"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_504"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": {
+   "ad_id": "ad_93",
+   "scope_id": "scope_504",
+   "price": 125.0,
+   "projected": 21,
+   "net": 396.85,
+   "alternatives": [
+    [
+     "ad_92",
+     "scope_504",
+     28,
+     289.40000000000003
+    ]
+   ]
+  },
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_752",
+   "ad-limit_754"
+  ],
+  "model_notes": [],
+  "directives": {
+   "reservation_net": true,
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_92|scope_504": [
+    "a better signed block was booked (at most one block)"
+   ]
+  }
+ }
+}

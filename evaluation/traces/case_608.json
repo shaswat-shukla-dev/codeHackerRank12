@@ -1,0 +1,128 @@
+{
+ "case_id": "case_608",
+ "as_of": "2026-03-14",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "sources": [
+    "campaign_06",
+    "case_608"
+   ],
+   "note": "att.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_608"
+   },
+   "sources": [
+    "scope_1055",
+    "scope_1056",
+    "scope_1057"
+   ],
+   "note": "3 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_608",
+    "as_of": "2026-03-14"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_608",
+    "as_of": "2026-03-14",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary_metric": "number_transfer_failure_rate"
+   },
+   "sources": [
+    "delivery_1920",
+    "delivery_1921",
+    "delivery_1922",
+    "delivery_1923",
+    "delivery_1924",
+    "delivery_1925",
+    "outcome-report_4037",
+    "outcome-report_4039",
+    "outcome-report_4041",
+    "outcome-report_4043",
+    "outcome-report_4045",
+    "outcome-report_4047",
+    "secondary-report_1989",
+    "secondary-report_1990",
+    "secondary-report_1991",
+    "secondary-report_1992",
+    "secondary-report_1993",
+    "secondary-report_1994"
+   ],
+   "note": "6 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 6,
+    "as_of": "2026-03-14"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "sources": [
+    "ad_29"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true,
+   "stated_window": [
+    7,
+    "days"
+   ]
+  },
+  "not_funded": {
+   "ad_28|scope_1055": [
+    "scope cap is $0"
+   ],
+   "ad_29|scope_1055": [
+    "scope cap is $0"
+   ],
+   "ad_28|scope_1056": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "case_id": "case_65",
+ "as_of": "2026-04-09",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "sources": [
+    "campaign_13",
+    "case_65"
+   ],
+   "note": "fanout.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_65"
+   },
+   "sources": [
+    "scope_347",
+    "scope_348"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_65",
+    "as_of": "2026-04-09"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_65",
+    "as_of": "2026-04-09",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "sources": [
+    "delivery_840",
+    "delivery_841",
+    "delivery_842",
+    "outcome-report_1686",
+    "outcome-report_1688",
+    "outcome-report_1691",
+    "secondary-report_909",
+    "secondary-report_910",
+    "secondary-report_911"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-04-09"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_61|scope_347": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

@@ -1,0 +1,4 @@
+# Runtime: Python 3.9+; the model client uses only urllib (no Anthropic SDK needed).
+Pillow>=10.0        # reads image size / crops / resizes stills for the vision model
+# Optional system tools: ffmpeg + ffprobe (video duration and keyframes). Without them videos are still
+# listed by file type, but no keyframes are sent to the model.

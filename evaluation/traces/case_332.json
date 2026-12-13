@@ -1,0 +1,171 @@
+{
+ "case_id": "case_332",
+ "as_of": "2026-08-19",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "sources": [
+    "campaign_10",
+    "case_332"
+   ],
+   "note": "nvidia.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_332"
+   },
+   "sources": [
+    "scope_1411",
+    "scope_1412"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_332",
+    "as_of": "2026-08-19"
+   },
+   "sources": [
+    "ad-limit_545",
+    "ad-limit_546",
+    "ad-limit_547",
+    "ad-limit_548"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_332",
+    "as_of": "2026-08-19",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "sources": [
+    "delivery_2416",
+    "delivery_2417",
+    "outcome-report_5068",
+    "outcome-report_5070",
+    "secondary-report_2427",
+    "secondary-report_2428"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-08-19"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "sources": [
+    "ad_46"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_332",
+    "as_of": "2026-08-19"
+   },
+   "sources": [
+    "ad-limit_545",
+    "ad-limit_546",
+    "ad-limit_547",
+    "ad-limit_548"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_332",
+    "as_of": "2026-08-19"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 15,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": [
+   [
+    "ad_46",
+    "ad_47"
+   ],
+   105.0
+  ],
+  "limits_in_force": [
+   "ad-limit_546",
+   "ad-limit_547"
+  ],
+  "model_notes": [],
+  "directives": {
+   "shared_caps": [
+    [
+     [
+      "ad_46",
+      "ad_47"
+     ],
+     128.0,
+     "2026-08-12"
+    ],
+    [
+     [
+      "ad_46",
+      "ad_47"
+     ],
+     105.0,
+     "2026-08-18"
+    ]
+   ],
+   "shared_cap_ads": [
+    "ad_46",
+    "ad_47"
+   ],
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "should the sizing guide show its audience more explicitly?"
+  },
+  "not_funded": {}
+ }
+}

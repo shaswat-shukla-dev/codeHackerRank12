@@ -1,0 +1,108 @@
+{
+ "case_id": "case_293",
+ "as_of": "2026-06-02",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "sources": [
+    "campaign_03",
+    "case_293"
+   ],
+   "note": "starbucks.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_293"
+   },
+   "sources": [
+    "scope_291",
+    "scope_292"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_293",
+    "as_of": "2026-06-02"
+   },
+   "sources": [
+    "ad-limit_15",
+    "ad-limit_16",
+    "ad-limit_17"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_293",
+    "as_of": "2026-06-02",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary_metric": "seven_day_uninstall_rate"
+   },
+   "sources": [
+    "delivery_756",
+    "delivery_757",
+    "delivery_758",
+    "outcome-report_1511",
+    "outcome-report_1513",
+    "outcome-report_1515",
+    "secondary-report_825",
+    "secondary-report_826",
+    "secondary-report_827"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-06-02"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_16"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_12|scope_291": [
+    "12.07% misses the <= 10% limit"
+   ]
+  }
+ }
+}

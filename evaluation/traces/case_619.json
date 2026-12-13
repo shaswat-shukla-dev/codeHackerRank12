@@ -1,0 +1,98 @@
+{
+ "case_id": "case_619",
+ "as_of": "2026-07-01",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "sources": [
+    "campaign_18",
+    "case_619"
+   ],
+   "note": "amazon.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_619"
+   },
+   "sources": [
+    "scope_647"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_619",
+    "as_of": "2026-07-01"
+   },
+   "sources": [
+    "ad-limit_127"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_619",
+    "as_of": "2026-07-01",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "sources": [
+    "delivery_1300",
+    "delivery_1301",
+    "outcome-report_2736",
+    "outcome-report_2737",
+    "secondary-report_1369",
+    "secondary-report_1370"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-07-01"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated": 80,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_127"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 10
+  },
+  "not_funded": {
+   "ad_81|scope_647": [
+    "primary result pending",
+    "only None confirmed outcomes (minimum 10)"
+   ]
+  }
+ }
+}

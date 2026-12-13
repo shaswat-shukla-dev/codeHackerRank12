@@ -1,0 +1,159 @@
+{
+ "case_id": "case_161",
+ "as_of": "2026-09-26",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "sources": [
+    "campaign_20",
+    "case_161"
+   ],
+   "note": "nike.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_161"
+   },
+   "sources": [
+    "scope_208",
+    "scope_209",
+    "scope_210"
+   ],
+   "note": "3 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_161",
+    "as_of": "2026-09-26"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_161",
+    "as_of": "2026-09-26",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "sources": [
+    "delivery_647",
+    "delivery_648",
+    "delivery_649",
+    "delivery_650",
+    "outcome-report_1350",
+    "outcome-report_1352",
+    "outcome-report_1356",
+    "outcome-report_5217",
+    "secondary-report_2500",
+    "secondary-report_741",
+    "secondary-report_742",
+    "secondary-report_744"
+   ],
+   "note": "4 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 4,
+    "as_of": "2026-09-26"
+   },
+   "sources": [
+    "ab-test_161"
+   ],
+   "note": "1 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_161",
+    "as_of": "2026-09-26",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate"
+   },
+   "sources": [
+    "delivery_647",
+    "delivery_648",
+    "delivery_649",
+    "delivery_650",
+    "outcome-report_1350",
+    "outcome-report_1352",
+    "outcome-report_1356",
+    "outcome-report_5217",
+    "secondary-report_2500",
+    "secondary-report_741",
+    "secondary-report_742",
+    "secondary-report_744"
+   ],
+   "note": "4 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 7,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "sources": [
+    "ad_92"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_161",
+    "as_of": "2026-09-26"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 9,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_161",
+    "as_of": "2026-09-26"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true
+  },
+  "not_funded": {
+   "ad_173|scope_208": [
+    "10.46% misses the <= 10% limit"
+   ]
+  }
+ }
+}

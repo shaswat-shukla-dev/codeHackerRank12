@@ -1,0 +1,154 @@
+{
+ "case_id": "case_302",
+ "as_of": "2026-07-17",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "sources": [
+    "campaign_25",
+    "case_302"
+   ],
+   "note": "jbl.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_302"
+   },
+   "sources": [
+    "scope_229",
+    "scope_230"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_302",
+    "as_of": "2026-07-17"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_302",
+    "as_of": "2026-07-17",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "sources": [
+    "delivery_678",
+    "delivery_679",
+    "delivery_680",
+    "outcome-report_1412",
+    "outcome-report_1414",
+    "outcome-report_1416",
+    "secondary-report_773",
+    "secondary-report_774",
+    "secondary-report_776"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-17"
+   },
+   "sources": [
+    "ab-test_302"
+   ],
+   "note": "1 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_302",
+    "as_of": "2026-07-17",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "sources": [
+    "delivery_678",
+    "delivery_679",
+    "delivery_680",
+    "outcome-report_1412",
+    "outcome-report_1414",
+    "outcome-report_1416",
+    "secondary-report_773",
+    "secondary-report_774",
+    "secondary-report_776"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 7,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "sources": [
+    "ad_117"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_302",
+    "as_of": "2026-07-17"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 9,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_302",
+    "as_of": "2026-07-17"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "review_date_mentioned": true
+  },
+  "not_funded": {
+   "ad_181|scope_229": [
+    "secondary report still pending (settles 2026-07-21)"
+   ]
+  }
+ }
+}

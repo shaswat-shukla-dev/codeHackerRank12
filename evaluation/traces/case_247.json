@@ -1,0 +1,118 @@
+{
+ "case_id": "case_247",
+ "as_of": "2026-08-27",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "sources": [
+    "campaign_28",
+    "case_247"
+   ],
+   "note": "linkedin.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_247"
+   },
+   "sources": [
+    "scope_451",
+    "scope_452"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_247",
+    "as_of": "2026-08-27"
+   },
+   "sources": [
+    "ad-limit_731",
+    "ad-limit_732",
+    "ad-limit_733"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_247",
+    "as_of": "2026-08-27",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "sources": [
+    "delivery_1000",
+    "delivery_1001",
+    "delivery_1002",
+    "outcome-report_2056",
+    "outcome-report_2058",
+    "outcome-report_2061",
+    "secondary-report_1069",
+    "secondary-report_1070",
+    "secondary-report_1071"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-08-27"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "allocation_usd": 107
+   }
+  ],
+  "unallocated": 13,
+  "blocked_reason": null,
+  "block_choice": {
+   "ad_id": "ad_132",
+   "scope_id": "scope_451",
+   "price": 107.0,
+   "projected": 17,
+   "net": null,
+   "alternatives": [
+    [
+     "ad_131",
+     "scope_451",
+     12,
+     null
+    ]
+   ]
+  },
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_731",
+   "ad-limit_733"
+  ],
+  "model_notes": [],
+  "directives": {
+   "block_mode": true
+  },
+  "not_funded": {
+   "ad_131|scope_451": [
+    "a better signed block was booked (at most one block)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "case_id": "case_492",
+ "as_of": "2026-06-18",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "sources": [
+    "campaign_26",
+    "case_492"
+   ],
+   "note": "bose.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_492"
+   },
+   "sources": [
+    "scope_966",
+    "scope_967"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_492",
+    "as_of": "2026-06-18"
+   },
+   "sources": [
+    "ad-limit_386",
+    "ad-limit_387",
+    "ad-limit_388",
+    "ad-limit_389"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_492",
+    "as_of": "2026-06-18",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary_metric": "coastal_collection_return_rate"
+   },
+   "sources": [
+    "delivery_1787",
+    "delivery_1788",
+    "outcome-report_3754",
+    "outcome-report_3756",
+    "secondary-report_1856",
+    "secondary-report_1857"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-06-18"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_387",
+   "ad-limit_389"
+  ],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_123|scope_966": [
+    "ad limit is $0 (Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.)"
+   ]
+  }
+ }
+}

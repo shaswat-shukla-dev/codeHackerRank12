@@ -1,0 +1,130 @@
+{
+ "case_id": "case_343",
+ "as_of": "2026-07-03",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "sources": [
+    "campaign_18",
+    "case_343"
+   ],
+   "note": "amazon.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_343"
+   },
+   "sources": [
+    "scope_500",
+    "scope_501"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_343",
+    "as_of": "2026-07-03"
+   },
+   "sources": [
+    "ad-limit_755",
+    "ad-limit_756",
+    "ad-limit_757"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_343",
+    "as_of": "2026-07-03",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "sources": [
+    "delivery_1075",
+    "delivery_1076",
+    "delivery_1077",
+    "outcome-report_2230",
+    "outcome-report_2232",
+    "outcome-report_2235",
+    "secondary-report_1144",
+    "secondary-report_1145",
+    "secondary-report_1146"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-03"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "sources": [
+    "ad_82"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": {
+   "ad_id": "ad_82",
+   "scope_id": "scope_500",
+   "price": 160.0,
+   "projected": 29,
+   "net": 89.39999999999998,
+   "alternatives": [
+    [
+     "ad_81",
+     "scope_500",
+     41,
+     57.29999999999998
+    ]
+   ]
+  },
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_755",
+   "ad-limit_757"
+  ],
+  "model_notes": [],
+  "directives": {
+   "reservation_net": true,
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_81|scope_500": [
+    "a better signed block was booked (at most one block)"
+   ]
+  }
+ }
+}

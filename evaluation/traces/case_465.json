@@ -1,0 +1,150 @@
+{
+ "case_id": "case_465",
+ "as_of": "2026-11-04",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "sources": [
+    "campaign_08",
+    "case_465"
+   ],
+   "note": "apple.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_465"
+   },
+   "sources": [
+    "scope_1431",
+    "scope_1432"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_465",
+    "as_of": "2026-11-04"
+   },
+   "sources": [
+    "ad-limit_585",
+    "ad-limit_586",
+    "ad-limit_587",
+    "ad-limit_588"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_465",
+    "as_of": "2026-11-04",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary_metric": "invalid_estimate_rate"
+   },
+   "sources": [
+    "delivery_2438",
+    "delivery_2439",
+    "delivery_2440",
+    "outcome-report_5112",
+    "outcome-report_5114",
+    "outcome-report_5116",
+    "secondary-report_2449",
+    "secondary-report_2450",
+    "secondary-report_2451"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-11-04"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "sources": [
+    "ad_37"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_465",
+    "as_of": "2026-11-04"
+   },
+   "sources": [
+    "ad-limit_585",
+    "ad-limit_586",
+    "ad-limit_587",
+    "ad-limit_588"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_465",
+    "as_of": "2026-11-04"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "allocation_usd": 57
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1432"
+    },
+    "allocation_usd": 88
+   }
+  ],
+  "unallocated": 10,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_586",
+   "ad-limit_587"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "would a more explicit model check avoid low-quality starts?"
+  },
+  "not_funded": {
+   "ad_154|scope_1431": [
+    "13.4% misses the <= 8% limit"
+   ]
+  }
+ }
+}

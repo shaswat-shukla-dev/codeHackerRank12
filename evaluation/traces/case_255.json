@@ -1,0 +1,105 @@
+{
+ "case_id": "case_255",
+ "as_of": "2026-04-10",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "sources": [
+    "campaign_13",
+    "case_255"
+   ],
+   "note": "fanout.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_255"
+   },
+   "sources": [
+    "scope_797",
+    "scope_798",
+    "scope_799"
+   ],
+   "note": "3 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_255",
+    "as_of": "2026-04-10"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_255",
+    "as_of": "2026-04-10",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "sources": [
+    "delivery_1539",
+    "delivery_1540",
+    "delivery_1541",
+    "delivery_1542",
+    "delivery_1543",
+    "delivery_1544",
+    "outcome-report_3236",
+    "outcome-report_3238",
+    "outcome-report_3240",
+    "outcome-report_3242",
+    "outcome-report_3244",
+    "outcome-report_3246",
+    "secondary-report_1608",
+    "secondary-report_1609",
+    "secondary-report_1610",
+    "secondary-report_1611",
+    "secondary-report_1612",
+    "secondary-report_1613"
+   ],
+   "note": "6 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 6,
+    "as_of": "2026-04-10"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_58|scope_798": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

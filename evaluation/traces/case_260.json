@@ -1,0 +1,114 @@
+{
+ "case_id": "case_260",
+ "as_of": "2026-08-19",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "sources": [
+    "campaign_10",
+    "case_260"
+   ],
+   "note": "nvidia.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_260"
+   },
+   "sources": [
+    "scope_457",
+    "scope_458"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_260",
+    "as_of": "2026-08-19"
+   },
+   "sources": [
+    "ad-limit_98"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_260",
+    "as_of": "2026-08-19",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary_metric": "failed_guide_delivery_rate"
+   },
+   "sources": [
+    "delivery_1010",
+    "delivery_1011",
+    "delivery_1012",
+    "outcome-report_2081",
+    "outcome-report_2082",
+    "outcome-report_2085",
+    "secondary-report_1079",
+    "secondary-report_1080",
+    "secondary-report_1081"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-08-19"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "sources": [
+    "ad_47"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 60,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_98"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "conditional_test_ad": "ad_46"
+  },
+  "not_funded": {
+   "ad_46|scope_457": [
+    "primary result pending"
+   ]
+  }
+ }
+}

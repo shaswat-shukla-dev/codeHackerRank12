@@ -1,0 +1,150 @@
+{
+ "case_id": "case_328",
+ "as_of": "2026-07-14",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "sources": [
+    "campaign_25",
+    "case_328"
+   ],
+   "note": "jbl.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_328"
+   },
+   "sources": [
+    "scope_1409",
+    "scope_1410"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_328",
+    "as_of": "2026-07-14"
+   },
+   "sources": [
+    "ad-limit_541",
+    "ad-limit_542",
+    "ad-limit_543",
+    "ad-limit_544"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_328",
+    "as_of": "2026-07-14",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "sources": [
+    "delivery_2413",
+    "delivery_2414",
+    "delivery_2415",
+    "outcome-report_5062",
+    "outcome-report_5064",
+    "outcome-report_5066",
+    "secondary-report_2424",
+    "secondary-report_2425",
+    "secondary-report_2426"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-14"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "sources": [
+    "ad_117"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_328",
+    "as_of": "2026-07-14"
+   },
+   "sources": [
+    "ad-limit_541",
+    "ad-limit_542",
+    "ad-limit_543",
+    "ad-limit_544"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_328",
+    "as_of": "2026-07-14"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_542",
+   "ad-limit_543"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "can the first shot show the ear fit while holding the use case fixed?"
+  },
+  "not_funded": {
+   "ad_121|scope_1409": [
+    "14.94% misses the <= 10% limit"
+   ]
+  }
+ }
+}

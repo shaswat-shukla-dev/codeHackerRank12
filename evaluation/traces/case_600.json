@@ -1,0 +1,150 @@
+{
+ "case_id": "case_600",
+ "as_of": "2026-09-15",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "sources": [
+    "campaign_14",
+    "case_600"
+   ],
+   "note": "draftkings.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_600"
+   },
+   "sources": [
+    "scope_1445",
+    "scope_1446"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_600",
+    "as_of": "2026-09-15"
+   },
+   "sources": [
+    "ad-limit_609",
+    "ad-limit_610",
+    "ad-limit_611",
+    "ad-limit_612"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_600",
+    "as_of": "2026-09-15",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary_metric": "install_eligibility_rejection_rate"
+   },
+   "sources": [
+    "delivery_2456",
+    "delivery_2457",
+    "delivery_2458",
+    "outcome-report_5148",
+    "outcome-report_5150",
+    "outcome-report_5152",
+    "secondary-report_2467",
+    "secondary-report_2468",
+    "secondary-report_2469"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-09-15"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "sources": [
+    "ad_63"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_600",
+    "as_of": "2026-09-15"
+   },
+   "sources": [
+    "ad-limit_609",
+    "ad-limit_610",
+    "ad-limit_611",
+    "ad-limit_612"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_600",
+    "as_of": "2026-09-15"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "allocation_usd": 50
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1446"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated": 10,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_610",
+   "ad-limit_611"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "would explaining the first session more plainly improve verified opens?"
+  },
+  "not_funded": {
+   "ad_164|scope_1445": [
+    "9.57% misses the <= 5% limit"
+   ]
+  }
+ }
+}

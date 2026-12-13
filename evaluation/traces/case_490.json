@@ -1,0 +1,147 @@
+{
+ "case_id": "case_490",
+ "as_of": "2026-04-22",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "sources": [
+    "campaign_17",
+    "case_490"
+   ],
+   "note": "renault.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_490"
+   },
+   "sources": [
+    "scope_317",
+    "scope_318"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_490",
+    "as_of": "2026-04-22"
+   },
+   "sources": [
+    "ad-limit_54",
+    "ad-limit_55",
+    "ad-limit_56"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_490",
+    "as_of": "2026-04-22",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "sources": [
+    "delivery_795",
+    "delivery_796",
+    "delivery_797",
+    "outcome-report_1589",
+    "outcome-report_1591",
+    "outcome-report_1593",
+    "secondary-report_864",
+    "secondary-report_865",
+    "secondary-report_866"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-04-22"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "sources": [
+    "ad_75"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_490",
+    "as_of": "2026-04-22"
+   },
+   "sources": [
+    "ad-limit_54",
+    "ad-limit_55",
+    "ad-limit_56"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_490",
+    "as_of": "2026-04-22"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_318"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated": 41,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_55"
+  ],
+  "model_notes": [],
+  "directives": {
+   "per_arm_min_usd": 28.0,
+   "wants_test": true,
+   "review_date_mentioned": true
+  },
+  "not_funded": {
+   "ad_76|scope_317": [
+    "20.69% misses the <= 18% limit"
+   ]
+  }
+ }
+}

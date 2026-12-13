@@ -1,0 +1,173 @@
+{
+ "case_id": "case_391",
+ "as_of": "2026-07-03",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "sources": [
+    "campaign_18",
+    "case_391"
+   ],
+   "note": "amazon.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_391"
+   },
+   "sources": [
+    "scope_1275",
+    "scope_1276"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_391",
+    "as_of": "2026-07-03"
+   },
+   "sources": [
+    "ad-limit_935",
+    "ad-limit_936",
+    "ad-limit_937",
+    "ad-limit_938",
+    "ad-limit_939",
+    "ad-limit_940"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_391",
+    "as_of": "2026-07-03",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "sources": [
+    "delivery_2229",
+    "delivery_2230",
+    "delivery_2231",
+    "outcome-report_4689",
+    "outcome-report_5274",
+    "outcome-report_5275",
+    "secondary-report_2257",
+    "secondary-report_2258",
+    "secondary-report_2259"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-03"
+   },
+   "sources": [
+    "ab-test_391"
+   ],
+   "note": "1 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_391",
+    "as_of": "2026-07-03",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "sources": [
+    "delivery_2229",
+    "delivery_2230",
+    "delivery_2231",
+    "outcome-report_4689",
+    "outcome-report_5274",
+    "outcome-report_5275",
+    "secondary-report_2257",
+    "secondary-report_2258",
+    "secondary-report_2259"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 7,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_220"
+   },
+   "sources": [
+    "ad_220",
+    "video-segment_618",
+    "video-segment_619",
+    "video-segment_620"
+   ],
+   "note": "video; media read=True; 3 segment rows"
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_391",
+    "as_of": "2026-07-03"
+   },
+   "sources": [
+    "ad-limit_935",
+    "ad-limit_936",
+    "ad-limit_937",
+    "ad-limit_938",
+    "ad-limit_939",
+    "ad-limit_940"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 9,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_391",
+    "as_of": "2026-07-03"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_939",
+   "ad-limit_940"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_221|scope_1275": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

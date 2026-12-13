@@ -1,0 +1,20 @@
+{
+ "requests_in_run": 500,
+ "models": {},
+ "tasks": {},
+ "rejected_outputs": 0,
+ "errors": 0,
+ "error_samples": [],
+ "skipped_calls": {},
+ "mode": "deterministic",
+ "model": null,
+ "pricing_usd_per_million_tokens": {
+  "claude-sonnet-5-5": {
+   "input": 2.0,
+   "output": 10.0
+  }
+ },
+ "llm_tasks": "all",
+ "max_usd": null,
+ "spent_usd": 0.0
+}

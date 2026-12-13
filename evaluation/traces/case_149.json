@@ -1,0 +1,97 @@
+{
+ "case_id": "case_149",
+ "as_of": "2026-08-25",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "sources": [
+    "campaign_28",
+    "case_149"
+   ],
+   "note": "linkedin.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_149"
+   },
+   "sources": [
+    "scope_393"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_149",
+    "as_of": "2026-08-25"
+   },
+   "sources": [
+    "ad-limit_86"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_149",
+    "as_of": "2026-08-25",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary_metric": "first_sandbox_publish_failure_rate"
+   },
+   "sources": [
+    "delivery_912",
+    "delivery_913",
+    "outcome-report_1855",
+    "outcome-report_1857",
+    "secondary-report_981",
+    "secondary-report_982"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-08-25"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_86"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 8
+  },
+  "not_funded": {
+   "ad_132|scope_393": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

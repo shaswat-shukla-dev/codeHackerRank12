@@ -1,0 +1,153 @@
+{
+ "case_id": "case_598",
+ "as_of": "2026-05-13",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "sources": [
+    "campaign_07",
+    "case_598"
+   ],
+   "note": "dailyobjects.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_598"
+   },
+   "sources": [
+    "scope_303",
+    "scope_304"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_598",
+    "as_of": "2026-05-13"
+   },
+   "sources": [
+    "ad-limit_33",
+    "ad-limit_34",
+    "ad-limit_35"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_598",
+    "as_of": "2026-05-13",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary_metric": "eligible_case_return_rate"
+   },
+   "sources": [
+    "delivery_774",
+    "delivery_775",
+    "delivery_776",
+    "outcome-report_1547",
+    "outcome-report_1549",
+    "outcome-report_1551",
+    "secondary-report_843",
+    "secondary-report_844",
+    "secondary-report_845"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-05-13"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "sources": [
+    "ad_33"
+   ],
+   "note": "missing; media read=False; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_598",
+    "as_of": "2026-05-13"
+   },
+   "sources": [
+    "ad-limit_33",
+    "ad-limit_34",
+    "ad-limit_35"
+   ],
+   "note": "1 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_598",
+    "as_of": "2026-05-13"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated": 65,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_34"
+  ],
+  "model_notes": [],
+  "directives": {
+   "per_arm_min_usd": 20.0,
+   "one_time_fees": [
+    [
+     "setup fee",
+     16.0
+    ]
+   ],
+   "wants_test": true,
+   "review_date_mentioned": true
+  },
+  "not_funded": {
+   "ad_34|scope_303": [
+    "12.73% misses the <= 10% limit"
+   ]
+  }
+ }
+}

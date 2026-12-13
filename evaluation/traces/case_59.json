@@ -1,0 +1,118 @@
+{
+ "case_id": "case_59",
+ "as_of": "2026-07-24",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "sources": [
+    "campaign_22",
+    "case_59"
+   ],
+   "note": "chagee.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_59"
+   },
+   "sources": [
+    "scope_340",
+    "scope_341"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_59",
+    "as_of": "2026-07-24"
+   },
+   "sources": [
+    "ad-limit_737",
+    "ad-limit_738",
+    "ad-limit_739"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_59",
+    "as_of": "2026-07-24",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary_metric": "paid_pickup_cancellation_rate"
+   },
+   "sources": [
+    "delivery_831",
+    "delivery_832",
+    "delivery_833",
+    "outcome-report_1666",
+    "outcome-report_1668",
+    "outcome-report_1671",
+    "secondary-report_900",
+    "secondary-report_901",
+    "secondary-report_902"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-24"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": {
+   "ad_id": "ad_101",
+   "scope_id": "scope_340",
+   "price": 135.0,
+   "projected": 21,
+   "net": 46.64999999999998,
+   "alternatives": [
+    [
+     "ad_102",
+     "scope_340",
+     28,
+     26.0
+    ]
+   ]
+  },
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_737",
+   "ad-limit_739"
+  ],
+  "model_notes": [],
+  "directives": {
+   "reservation_net": true
+  },
+  "not_funded": {
+   "ad_102|scope_340": [
+    "a better signed block was booked (at most one block)"
+   ]
+  }
+ }
+}

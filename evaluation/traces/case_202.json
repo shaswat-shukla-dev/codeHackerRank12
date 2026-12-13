@@ -1,0 +1,95 @@
+{
+ "case_id": "case_202",
+ "as_of": "2026-12-18",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "sources": [
+    "campaign_02",
+    "case_202"
+   ],
+   "note": "target.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_202"
+   },
+   "sources": [
+    "scope_421",
+    "scope_422"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_202",
+    "as_of": "2026-12-18"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_202",
+    "as_of": "2026-12-18",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary_metric": "late_gift_fulfillment_rate"
+   },
+   "sources": [
+    "delivery_955",
+    "delivery_956",
+    "delivery_957",
+    "outcome-report_1952",
+    "outcome-report_1954",
+    "outcome-report_1957",
+    "secondary-report_1024",
+    "secondary-report_1025",
+    "secondary-report_1026"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-12-18"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_421"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_11|scope_421": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

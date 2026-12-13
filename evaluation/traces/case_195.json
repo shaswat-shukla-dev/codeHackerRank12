@@ -1,0 +1,150 @@
+{
+ "case_id": "case_195",
+ "as_of": "2026-05-05",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "sources": [
+    "campaign_27",
+    "case_195"
+   ],
+   "note": "hersheys.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_195"
+   },
+   "sources": [
+    "scope_1390",
+    "scope_1391"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_195",
+    "as_of": "2026-05-05"
+   },
+   "sources": [
+    "ad-limit_505",
+    "ad-limit_506",
+    "ad-limit_507",
+    "ad-limit_508"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_195",
+    "as_of": "2026-05-05",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary_metric": "featured_bar_substitution_rate"
+   },
+   "sources": [
+    "delivery_2387",
+    "delivery_2388",
+    "delivery_2389",
+    "outcome-report_5010",
+    "outcome-report_5012",
+    "outcome-report_5014",
+    "secondary-report_2398",
+    "secondary-report_2399",
+    "secondary-report_2400"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-05-05"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "sources": [
+    "ad_127"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_195",
+    "as_of": "2026-05-05"
+   },
+   "sources": [
+    "ad-limit_505",
+    "ad-limit_506",
+    "ad-limit_507",
+    "ad-limit_508"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_195",
+    "as_of": "2026-05-05"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated": 10,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_506",
+   "ad-limit_507"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "could an isolated first-flavor shot improve qualified orders?"
+  },
+  "not_funded": {
+   "ad_129|scope_1390": [
+    "15.38% misses the <= 10% limit"
+   ]
+  }
+ }
+}

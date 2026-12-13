@@ -1,0 +1,132 @@
+{
+ "case_id": "case_539",
+ "as_of": "2026-01-30",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "sources": [
+    "campaign_01",
+    "case_539"
+   ],
+   "note": "ikea.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_539"
+   },
+   "sources": [
+    "scope_127",
+    "scope_128"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_539",
+    "as_of": "2026-01-30"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_539",
+    "as_of": "2026-01-30",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "sources": [
+    "delivery_523",
+    "delivery_524",
+    "delivery_525",
+    "outcome-report_1102",
+    "outcome-report_1104",
+    "outcome-report_1106",
+    "secondary-report_612",
+    "secondary-report_613",
+    "secondary-report_614"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-01-30"
+   },
+   "sources": [
+    "ab-test_539"
+   ],
+   "note": "1 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_539",
+    "as_of": "2026-01-30",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary_metric": "kit_eligibility_rejection_rate"
+   },
+   "sources": [
+    "delivery_523",
+    "delivery_524",
+    "delivery_525",
+    "outcome-report_1102",
+    "outcome-report_1104",
+    "outcome-report_1106",
+    "secondary-report_612",
+    "secondary-report_613",
+    "secondary-report_614"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 7,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "sources": [
+    "ad_143"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_143",
+    "scope": {
+     "scope_id": "scope_127"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_01|scope_127": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

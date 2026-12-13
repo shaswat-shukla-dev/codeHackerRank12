@@ -1,0 +1,118 @@
+{
+ "case_id": "case_162",
+ "as_of": "2026-04-24",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "sources": [
+    "campaign_17",
+    "case_162"
+   ],
+   "note": "renault.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_162"
+   },
+   "sources": [
+    "scope_1146",
+    "scope_1147"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_162",
+    "as_of": "2026-04-24"
+   },
+   "sources": [
+    "ad-limit_685",
+    "ad-limit_686",
+    "ad-limit_687",
+    "ad-limit_688",
+    "ad-limit_689",
+    "ad-limit_690"
+   ],
+   "note": "2 effective, 4 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_162",
+    "as_of": "2026-04-24",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "sources": [
+    "delivery_2051",
+    "delivery_2052",
+    "delivery_2053",
+    "outcome-report_4310",
+    "outcome-report_4312",
+    "outcome-report_4314",
+    "secondary-report_2107",
+    "secondary-report_2108",
+    "secondary-report_2109"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-04-24"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "sources": [
+    "ad_75"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_686",
+   "ad-limit_689"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_76|scope_1146": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

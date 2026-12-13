@@ -1,0 +1,136 @@
+{
+ "case_id": "case_109",
+ "as_of": "2026-04-07",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "sources": [
+    "campaign_13",
+    "case_109"
+   ],
+   "note": "fanout.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_109"
+   },
+   "sources": [
+    "scope_366",
+    "scope_367"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_109",
+    "as_of": "2026-04-07"
+   },
+   "sources": [
+    "ad-limit_79"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_109",
+    "as_of": "2026-04-07",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary_metric": "two_channel_publication_failure_rate"
+   },
+   "sources": [
+    "delivery_871",
+    "delivery_872",
+    "delivery_873",
+    "outcome-report_1760",
+    "outcome-report_1762",
+    "outcome-report_1764",
+    "secondary-report_940",
+    "secondary-report_941",
+    "secondary-report_942"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-04-07"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "sources": [
+    "ad_61"
+   ],
+   "note": "text_only; media read=False; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_109",
+    "as_of": "2026-04-07"
+   },
+   "sources": [
+    "ad-limit_79"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_109",
+    "as_of": "2026-04-07"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated": 68,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_79"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "conditional_test_ad": "ad_58"
+  },
+  "not_funded": {
+   "ad_58|scope_366": [
+    "no qualifying outcomes"
+   ]
+  }
+ }
+}

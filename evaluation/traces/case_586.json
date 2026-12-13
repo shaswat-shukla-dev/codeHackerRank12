@@ -1,0 +1,158 @@
+{
+ "case_id": "case_586",
+ "as_of": "2026-04-24",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "sources": [
+    "campaign_17",
+    "case_586"
+   ],
+   "note": "renault.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_586"
+   },
+   "sources": [
+    "scope_638",
+    "scope_639"
+   ],
+   "note": "2 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_586",
+    "as_of": "2026-04-24"
+   },
+   "sources": [
+    "ad-limit_728",
+    "ad-limit_729",
+    "ad-limit_730"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_586",
+    "as_of": "2026-04-24",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary_metric": "dealer_no_show_rate"
+   },
+   "sources": [
+    "delivery_1287",
+    "delivery_1288",
+    "delivery_1289",
+    "outcome-report_2707",
+    "outcome-report_2708",
+    "outcome-report_2710",
+    "secondary-report_1356",
+    "secondary-report_1357",
+    "secondary-report_1358"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-04-24"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "sources": [
+    "ad_75"
+   ],
+   "note": "image; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_586",
+    "as_of": "2026-04-24"
+   },
+   "sources": [
+    "ad-limit_728",
+    "ad-limit_729",
+    "ad-limit_730"
+   ],
+   "note": "2 effective, 1 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_586",
+    "as_of": "2026-04-24"
+   },
+   "sources": [
+    "ad-limit_728",
+    "ad-limit_730"
+   ],
+   "note": "2 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "allocation_usd": 139
+   }
+  ],
+  "unallocated": 16,
+  "blocked_reason": null,
+  "block_choice": {
+   "ad_id": "ad_75",
+   "scope_id": "scope_638",
+   "price": 139.0,
+   "projected": 29,
+   "net": null,
+   "alternatives": [
+    [
+     "ad_76",
+     "scope_638",
+     19,
+     null
+    ]
+   ]
+  },
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_728",
+   "ad-limit_730"
+  ],
+  "model_notes": [],
+  "directives": {
+   "block_mode": true,
+   "wants_test": true,
+   "wants_creative": true
+  },
+  "not_funded": {
+   "ad_76|scope_638": [
+    "a better signed block was booked (at most one block)"
+   ]
+  }
+ }
+}

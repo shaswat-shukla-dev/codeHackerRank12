@@ -1,0 +1,150 @@
+{
+ "case_id": "case_313",
+ "as_of": "2026-07-01",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "sources": [
+    "campaign_18",
+    "case_313"
+   ],
+   "note": "amazon.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_313"
+   },
+   "sources": [
+    "scope_1403",
+    "scope_1404"
+   ],
+   "note": "2 scopes, 2 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_313",
+    "as_of": "2026-07-01"
+   },
+   "sources": [
+    "ad-limit_529",
+    "ad-limit_530",
+    "ad-limit_531",
+    "ad-limit_532"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_313",
+    "as_of": "2026-07-01",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary_metric": "substitution_rate"
+   },
+   "sources": [
+    "delivery_2404",
+    "delivery_2405",
+    "delivery_2406",
+    "outcome-report_5044",
+    "outcome-report_5046",
+    "outcome-report_5048",
+    "secondary-report_2415",
+    "secondary-report_2416",
+    "secondary-report_2417"
+   ],
+   "note": "3 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 3,
+    "as_of": "2026-07-01"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  },
+  {
+   "step": 6,
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "sources": [
+    "ad_81"
+   ],
+   "note": "video; media read=True; 0 segment rows"
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_313",
+    "as_of": "2026-07-01"
+   },
+   "sources": [
+    "ad-limit_529",
+    "ad-limit_530",
+    "ad-limit_531",
+    "ad-limit_532"
+   ],
+   "note": "2 effective, 2 superseded or future"
+  },
+  {
+   "step": 8,
+   "tool": "get_test_quotes",
+   "args": {
+    "case_id": "case_313",
+    "as_of": "2026-07-01"
+   },
+   "sources": [],
+   "note": "0 quote text(s); 0 slot(s) read"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_530",
+   "ad-limit_531"
+  ],
+  "model_notes": [],
+  "directives": {
+   "wants_test": true,
+   "wants_creative": true,
+   "draft_question": "should the ZIP availability check appear before the basket example?"
+  },
+  "not_funded": {
+   "ad_84|scope_1403": [
+    "14.95% misses the <= 10% limit"
+   ]
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "case_id": "case_635",
+ "as_of": "2026-11-11",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "sources": [
+    "campaign_30",
+    "case_635"
+   ],
+   "note": "github.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_635"
+   },
+   "sources": [
+    "scope_654"
+   ],
+   "note": "1 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_635",
+    "as_of": "2026-11-11"
+   },
+   "sources": [
+    "ad-limit_130"
+   ],
+   "note": "1 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_635",
+    "as_of": "2026-11-11",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary_metric": "workflow_verification_failure_rate"
+   },
+   "sources": [
+    "delivery_1312",
+    "delivery_1313",
+    "outcome-report_2764",
+    "outcome-report_2766",
+    "secondary-report_1381",
+    "secondary-report_1382"
+   ],
+   "note": "2 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 2,
+    "as_of": "2026-11-11"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_654"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [
+   "ad-limit_130"
+  ],
+  "model_notes": [],
+  "directives": {
+   "min_outcomes": 10
+  },
+  "not_funded": {
+   "ad_140|scope_654": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}

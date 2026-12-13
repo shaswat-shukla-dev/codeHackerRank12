@@ -1,0 +1,105 @@
+{
+ "case_id": "case_372",
+ "as_of": "2026-07-17",
+ "tool_calls": [
+  {
+   "step": 1,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "sources": [
+    "campaign_25",
+    "case_372"
+   ],
+   "note": "jbl.md"
+  },
+  {
+   "step": 2,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_372"
+   },
+   "sources": [
+    "scope_885",
+    "scope_886",
+    "scope_887"
+   ],
+   "note": "3 scopes, 1 eligible"
+  },
+  {
+   "step": 3,
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_372",
+    "as_of": "2026-07-17"
+   },
+   "sources": [],
+   "note": "0 effective, 0 superseded or future"
+  },
+  {
+   "step": 4,
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_372",
+    "as_of": "2026-07-17",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary_metric": "eligible_soundgear_clips_return_rate"
+   },
+   "sources": [
+    "delivery_1670",
+    "delivery_1671",
+    "delivery_1672",
+    "delivery_1673",
+    "delivery_1674",
+    "delivery_1675",
+    "outcome-report_3511",
+    "outcome-report_3513",
+    "outcome-report_3515",
+    "outcome-report_3517",
+    "outcome-report_3519",
+    "outcome-report_3521",
+    "secondary-report_1739",
+    "secondary-report_1740",
+    "secondary-report_1741",
+    "secondary-report_1742",
+    "secondary-report_1743",
+    "secondary-report_1744"
+   ],
+   "note": "6 deliveries visible; later snapshots withheld"
+  },
+  {
+   "step": 5,
+   "tool": "get_ab_tests",
+   "args": {
+    "delivery_ids": 6,
+    "as_of": "2026-07-17"
+   },
+   "sources": [],
+   "note": "0 completed comparisons"
+  }
+ ],
+ "decision": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0,
+  "blocked_reason": null,
+  "block_choice": null,
+  "shared_cap": null,
+  "limits_in_force": [],
+  "model_notes": [],
+  "directives": {},
+  "not_funded": {
+   "ad_117|scope_886": [
+    "budget or cap already used by better placements"
+   ]
+  }
+ }
+}
